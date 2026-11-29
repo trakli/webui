@@ -123,9 +123,9 @@ const handleSubmit = async () => {
 
     await register(payload);
     await nextTick();
-    const invitation = usePendingInvitation().take();
+    const pending = usePendingReturn().take();
     await navigateTo(
-      invitation ? { path: '/onboarding', query: { returnTo: invitation } } : '/onboarding'
+      pending ? { path: '/onboarding', query: { returnTo: pending } } : '/onboarding'
     );
   } catch (error) {
     if (error.response && error.response._data && Array.isArray(error.response._data.errors)) {
