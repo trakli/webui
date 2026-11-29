@@ -78,7 +78,7 @@ const { t } = useI18n();
 const route = useRoute();
 const api = useApi();
 const { isAuthenticated } = useAuth();
-const { remember } = usePendingInvitation();
+const { remember } = usePendingReturn();
 const { switchTo } = useActiveSpace();
 const preview = ref<{
   workspace: { name: string; slug: string };

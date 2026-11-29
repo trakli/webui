@@ -16,7 +16,7 @@ tours:
       purpose: somebody who has just registered and has not finished setup
       login:
         form:
-          url: /login
+          url: /login?method=password
           username: input[type=email]
           password: .password-input input
           submit: button[type=submit]
@@ -31,7 +31,7 @@ tours:
       purpose: a user with a month of wallets, transactions and a transfer
       login:
         form:
-          url: /login
+          url: /login?method=password
           username: input[type=email]
           password: .password-input input
           submit: button[type=submit]
@@ -49,7 +49,7 @@ tours:
       purpose: an owner with a month of personal finances and a new family space that has not been paid for
       login:
         form:
-          url: /login
+          url: /login?method=password
           username: input[type=email]
           password: .password-input input
           submit: button[type=submit]
