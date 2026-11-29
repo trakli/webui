@@ -1,4 +1,7 @@
-const RETURN_PATHS = [/^\/invitations\/[A-Za-z0-9]+$/];
+const RETURN_PATHS = [
+  /^\/invitations\/[A-Za-z0-9]+$/,
+  /^\/oauth\/consent\?authorization_request=[A-Za-z0-9-]+$/
+];
 
 export function returnPath(value: unknown): string | null {
   return typeof value === 'string' && RETURN_PATHS.some((path) => path.test(value)) ? value : null;
