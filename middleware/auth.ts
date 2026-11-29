@@ -1,5 +1,6 @@
 import { CONFIGURATION_KEYS } from '~/utils/configurationKeys';
 import { resolveLandingPath } from '~/composables/useLanding';
+import { returnPath, usePendingReturn } from '~/utils/returnPath';
 
 export default defineNuxtRouteMiddleware(async (to, _from) => {
   const { token, isAuthenticated, fetchUser } = useAuth();
@@ -9,7 +10,11 @@ export default defineNuxtRouteMiddleware(async (to, _from) => {
   }
 
   if (!isAuthenticated.value) {
-    return navigateTo('/login');
+    const returnTo = returnPath(to.fullPath);
+    if (!returnTo) return navigateTo('/login');
+
+    usePendingReturn().remember(returnTo);
+    return navigateTo({ path: '/login', query: { returnTo } });
   }
 
   // Only handle redirecting FROM onboarding if already complete

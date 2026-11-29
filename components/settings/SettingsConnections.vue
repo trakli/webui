@@ -23,8 +23,33 @@
         </button>
       </div>
       <p class="hint">
-        {{ t('Add this URL to your AI client and authenticate with one of the tokens below.') }}
+        {{
+          t(
+            'Add this URL to your AI client. Clients like Claude ask you to sign in to Trakli; others use one of the tokens below.'
+          )
+        }}
       </p>
+    </div>
+
+    <div v-if="apps.length" class="tokens-section">
+      <h3 class="tokens-title">{{ t('Connected apps') }}</h3>
+      <ul class="token-list">
+        <li v-for="app in apps" :key="app.client.id" class="token-item">
+          <div class="token-info">
+            <span class="token-name">{{ app.client.name }}</span>
+            <span v-if="app.connected_at" class="token-meta">
+              {{ t('Connected on {date}', { date: formatDate(app.connected_at) }) }}
+            </span>
+          </div>
+          <TButton
+            variant="secondary"
+            :full-width="false"
+            :loading="disconnecting === app.client.id"
+            :text="t('Disconnect')"
+            @click="disconnect(app)"
+          />
+        </li>
+      </ul>
     </div>
 
     <div class="tokens-section">
@@ -94,7 +119,12 @@
 import { ref, computed, onMounted } from 'vue';
 import { Copy, Check, Trash2 } from 'lucide-vue-next';
 import TButton from '@/components/TButton.vue';
-import { mcpApi, type McpToken, type McpTokenCreated } from '@/services/api/mcpApi';
+import {
+  mcpApi,
+  type ConnectedApp,
+  type McpToken,
+  type McpTokenCreated
+} from '@/services/api/mcpApi';
 
 const { t } = useI18n();
 const config = useRuntimeConfig();
@@ -114,6 +144,26 @@ const creating = ref(false);
 const newName = ref('');
 const createdToken = ref<McpTokenCreated | null>(null);
 const copied = ref('');
+const apps = ref<ConnectedApp[]>([]);
+const disconnecting = ref('');
+
+const loadApps = async () => {
+  try {
+    apps.value = await mcpApi.listConnectedApps();
+  } catch {
+    apps.value = [];
+  }
+};
+
+const disconnect = async (app: ConnectedApp) => {
+  disconnecting.value = app.client.id;
+  try {
+    await mcpApi.disconnectApp(app.client.id);
+    await loadApps();
+  } finally {
+    disconnecting.value = '';
+  }
+};
 
 const load = async () => {
   loading.value = true;
@@ -154,7 +204,10 @@ const copy = async (text: string, which: string) => {
 
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString();
 
-onMounted(load);
+onMounted(() => {
+  load();
+  loadApps();
+});
 </script>
 
 <style lang="scss" scoped>

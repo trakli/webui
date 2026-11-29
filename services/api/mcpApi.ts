@@ -19,6 +19,13 @@ export interface McpTokenCreated {
   token: string;
 }
 
+export interface ConnectedApp {
+  client: { id: string; name: string };
+  scopes: string[];
+  connected_at: string | null;
+  last_used_at: string | null;
+}
+
 /**
  * MCP API Service
  * Manages the personal access tokens a user issues so an external AI client
@@ -55,6 +62,17 @@ const mcpApi = {
   async revokeToken(id: number): Promise<void> {
     const api = useApi();
     await api(`/ai/mcp/tokens/${id}`, { method: 'DELETE' });
+  },
+
+  async listConnectedApps(): Promise<ConnectedApp[]> {
+    const api = useApi();
+    const response = await api<ApiResponse<ConnectedApp[]>>('/oauth/connections');
+    return extractResponseData<ConnectedApp[]>(response, []);
+  },
+
+  async disconnectApp(clientId: string): Promise<void> {
+    const api = useApi();
+    await api(`/oauth/connections/${clientId}`, { method: 'DELETE' });
   }
 };
 
