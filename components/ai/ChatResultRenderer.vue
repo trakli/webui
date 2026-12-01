@@ -72,6 +72,7 @@
         @select="$emit('send-message', $event)"
       />
       <ChatImportReviewBlock v-else-if="block.type === 'import_review'" :block="block as any" />
+      <ChatImportChangeBlock v-else-if="block.type === 'import_change'" :block="block as any" />
       <ChatCanvasBlock
         v-else-if="block.type === 'canvas'"
         :block="block as any"
@@ -149,6 +150,7 @@ import ChatChartBlock from '@/components/ai/blocks/ChatChartBlock.vue';
 import ChatProposedActionBlock from '@/components/ai/blocks/ChatProposedActionBlock.vue';
 import ChatProposedActionBatchBlock from '@/components/ai/blocks/ChatProposedActionBatchBlock.vue';
 import ChatImportReviewBlock from '@/components/ai/blocks/ChatImportReviewBlock.vue';
+import ChatImportChangeBlock from '@/components/ai/blocks/ChatImportChangeBlock.vue';
 import ChatCanvasBlock from '@/components/ai/blocks/ChatCanvasBlock.vue';
 import ChatComparisonBlock from '@/components/ai/blocks/ChatComparisonBlock.vue';
 import ChatListBlock from '@/components/ai/blocks/ChatListBlock.vue';

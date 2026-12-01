@@ -57,7 +57,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, inject, ref } from 'vue';
+import { ACTIONS_BASE } from '@/utils/chatActions';
 import { aiApi, type ProposedActionBlock, type ProposedActionField } from '@/services/api/aiApi';
 import ChatActionFields from './ChatActionFields.vue';
 import IconCheck from '~icons/solar/check-circle-bold';
@@ -71,6 +72,7 @@ import IconBill from '~icons/solar/bill-list-bold';
 import IconUser from '~icons/solar/user-rounded-bold';
 import IconPaperclip from '~icons/solar/paperclip-linear';
 
+const actionsBase = inject(ACTIONS_BASE, null);
 const props = withDefaults(
   defineProps<{ block: ProposedActionBlock; sessionId: number; nested?: boolean }>(),
   { nested: false }
@@ -130,7 +132,7 @@ function onFieldsChange(next: Record<string, unknown>) {
 async function confirm() {
   busy.value = true;
   try {
-    await aiApi.confirmAction(props.sessionId, props.block.id, overrides.value);
+    await aiApi.confirmAction(props.sessionId, props.block.id, overrides.value, actionsBase?.value);
     state.value = 'executed';
     open.value = false;
     emit('changed');
@@ -144,7 +146,7 @@ async function confirm() {
 async function reject() {
   busy.value = true;
   try {
-    await aiApi.rejectAction(props.sessionId, props.block.id);
+    await aiApi.rejectAction(props.sessionId, props.block.id, actionsBase?.value);
     state.value = 'rejected';
     open.value = false;
     emit('changed');
@@ -289,10 +291,30 @@ async function reject() {
   flex-shrink: 0;
 }
 
+.pa {
+  container-type: inline-size;
+}
+
+@container (max-width: 360px) {
+  .pa-main {
+    flex-wrap: wrap;
+  }
+
+  .pa-body {
+    flex-basis: calc(100% - 44px);
+  }
+
+  .pa-actions,
+  .pa-status {
+    margin-left: auto;
+  }
+}
+
 .pa-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  white-space: nowrap;
   border: none;
   border-radius: 999px;
   padding: 5px 11px;

@@ -3,25 +3,28 @@
     <div class="empty-chat-icon">
       <Sparkles :size="28" />
     </div>
-    <h3>{{ t('Ask about your finances') }}</h3>
-    <p>{{ t('Try one of these to get started:') }}</p>
+    <h3>{{ heading ?? t('Ask about your finances') }}</h3>
+    <p>{{ intro ?? t('Try one of these to get started:') }}</p>
     <div class="suggestions">
       <button
-        v-for="prompt in suggestionPrompts"
-        :key="prompt"
+        v-for="item in items"
+        :key="item.value"
         class="suggestion"
-        @click="$emit('pick', prompt)"
+        @click="$emit('pick', item.value)"
       >
-        {{ t(prompt) }}
+        {{ item.label }}
       </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import { Sparkles } from 'lucide-vue-next';
 
 const { t } = useI18n();
+
+const props = defineProps<{ heading?: string; intro?: string; prompts?: string[] }>();
 
 defineEmits<{
   (e: 'pick', prompt: string): void;
@@ -33,6 +36,12 @@ const suggestionPrompts = [
   'Show my recent transactions',
   'What wallet has the most money?'
 ];
+
+const items = computed(() =>
+  props.prompts
+    ? props.prompts.map((p) => ({ label: p, value: p }))
+    : suggestionPrompts.map((p) => ({ label: t(p), value: p }))
+);
 </script>
 
 <style lang="scss" scoped>

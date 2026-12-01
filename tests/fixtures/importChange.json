@@ -1,0 +1,124 @@
+{
+  "block": {
+    "set": {
+      "party": "John Mbah"
+    },
+    "rows": [
+      {
+        "id": "001b7313-2948-425e-a096-5d352430777a",
+        "date": "2026-11-03",
+        "type": "expense",
+        "amount": 25000,
+        "changes": [
+          {
+            "to": "John Mbah",
+            "from": "JOHN M MOMO",
+            "field": "party"
+          }
+        ],
+        "currency": "XAF",
+        "description": "TRF JOHN M MOMO"
+      },
+      {
+        "id": "78c70ded-6091-4894-b5d6-e7448d1924eb",
+        "date": "2026-11-08",
+        "type": "expense",
+        "amount": 40000,
+        "changes": [
+          {
+            "to": "John Mbah",
+            "from": "JOHN M MOMO",
+            "field": "party"
+          }
+        ],
+        "currency": "XAF",
+        "description": "TRF JOHN M MOMO"
+      }
+    ],
+    "rule": {
+      "kind": "party_alias",
+      "pattern": "JOHN M MOMO",
+      "target_id": 232,
+      "match_mode": "exact",
+      "match_field": "counterparty",
+      "target_type": "party"
+    },
+    "type": "import_change",
+    "change": 0,
+    "changed": 2,
+    "reply_id": 2,
+    "import_session_id": 1
+  },
+  "undo": {
+    "success": true,
+    "message": "Operation successful",
+    "data": {
+      "restored": ["78c70ded-6091-4894-b5d6-e7448d1924eb"],
+      "kept": ["001b7313-2948-425e-a096-5d352430777a"],
+      "suggestions": [
+        {
+          "id": "001b7313-2948-425e-a096-5d352430777a",
+          "fee": null,
+          "tax": null,
+          "date": "2026-11-03",
+          "skip": false,
+          "type": "expense",
+          "party": "John Mbah",
+          "amount": 25000,
+          "wallet": "",
+          "account": null,
+          "category": "",
+          "currency": "XAF",
+          "party_id": 232,
+          "duplicate": null,
+          "edited_at": "2026-11-30T13:50:22+00:00",
+          "edited_by": "user",
+          "reference": null,
+          "wallet_id": null,
+          "confidence": 1,
+          "category_id": null,
+          "description": "Edited by me",
+          "counterparty": "JOHN M MOMO",
+          "note_applied": false,
+          "document_type": "csv",
+          "matched_rules": []
+        },
+        {
+          "id": "78c70ded-6091-4894-b5d6-e7448d1924eb",
+          "fee": null,
+          "tax": null,
+          "date": "2026-11-08",
+          "skip": false,
+          "type": "expense",
+          "party": "JOHN M MOMO",
+          "amount": 40000,
+          "wallet": "",
+          "account": null,
+          "category": "",
+          "currency": "XAF",
+          "party_id": null,
+          "duplicate": null,
+          "reference": null,
+          "wallet_id": null,
+          "confidence": 1,
+          "category_id": null,
+          "description": "TRF JOHN M MOMO",
+          "counterparty": "JOHN M MOMO",
+          "note_applied": false,
+          "document_type": "csv",
+          "matched_rules": []
+        }
+      ],
+      "revision": 7
+    }
+  },
+  "undo_refused": {
+    "status": 422,
+    "body": {
+      "message": "This change was already undone.",
+      "errors": {
+        "change": ["This change was already undone."]
+      }
+    }
+  }
+}
