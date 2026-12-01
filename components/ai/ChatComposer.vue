@@ -13,6 +13,7 @@
 
     <form class="composer" @submit.prevent="handleSubmit">
       <button
+        v-if="attachable"
         ref="attachBtnRef"
         type="button"
         class="attach-btn"
@@ -36,7 +37,7 @@
         :value="modelValue"
         rows="1"
         class="chat-input"
-        :placeholder="t('Ask me anything about your finances...')"
+        :placeholder="placeholder ?? t('Ask me anything about your finances...')"
         :disabled="disabled"
         @input="handleInput"
         @keydown="handleKeydown"
@@ -141,10 +142,15 @@ const fileTypes: FileTypeOption[] = [
 
 const { t } = useI18n();
 
-const props = defineProps<{
-  modelValue: string;
-  disabled?: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    modelValue: string;
+    disabled?: boolean;
+    attachable?: boolean;
+    placeholder?: string;
+  }>(),
+  { disabled: false, attachable: true, placeholder: undefined }
+);
 
 const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void;

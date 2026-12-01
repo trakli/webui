@@ -8,6 +8,7 @@ import statsApi from './statsApi';
 import remindersApi from './remindersApi';
 import notificationsApi from './notificationsApi';
 import importsApi from './importsApi';
+import importRulesApi from './importRulesApi';
 import budgetsApi from './budgetsApi';
 import integrationsApi from './integrationsApi';
 import transactionApi from '../transactionApi';
@@ -23,6 +24,7 @@ export {
   remindersApi,
   notificationsApi,
   importsApi,
+  importRulesApi,
   budgetsApi,
   integrationsApi,
   transactionApi
@@ -42,6 +44,7 @@ export const api = {
   reminders: remindersApi,
   notifications: notificationsApi,
   imports: importsApi,
+  importRules: importRulesApi,
   budgets: budgetsApi,
   integrations: integrationsApi,
   transactions: transactionApi

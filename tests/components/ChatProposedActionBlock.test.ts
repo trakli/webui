@@ -185,7 +185,7 @@ describe('ChatProposedActionBlock', () => {
     await w.find('.pa-dismiss').trigger('click');
     await flushPromises();
 
-    expect(mockReject).toHaveBeenCalledWith(1, 7);
+    expect(mockReject).toHaveBeenCalledWith(1, 7, undefined);
     expect(mockConfirm).not.toHaveBeenCalled();
     expect(w.find('.pa-status').text()).toContain('Dismissed');
   });

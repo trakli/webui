@@ -17,6 +17,7 @@ export type BlockType =
   | 'proposed_action'
   | 'proposed_action_batch'
   | 'import_review'
+  | 'import_change'
   | 'canvas';
 
 /**
@@ -177,12 +178,13 @@ const aiApi = {
   async confirmAction(
     sessionId: number,
     actionId: number,
-    overrides?: Record<string, unknown>
+    overrides?: Record<string, unknown>,
+    base?: string
   ): Promise<{ action: Record<string, unknown>; resource: Record<string, unknown> } | null> {
     const api = useApi();
     const response = await api<
       ApiEnvelope<{ action: Record<string, unknown>; resource: Record<string, unknown> }>
-    >(`/ai/chats/${sessionId}/actions/${actionId}/confirm`, {
+    >(`${base ?? `/ai/chats/${sessionId}`}/actions/${actionId}/confirm`, {
       method: 'POST',
       body: overrides && Object.keys(overrides).length ? { overrides } : {}
     });
@@ -193,26 +195,29 @@ const aiApi = {
     return `/ai/chats/${sessionId}/messages/${messageId}/export?format=${format}`;
   },
 
-  async rejectAction(sessionId: number, actionId: number): Promise<void> {
+  async rejectAction(sessionId: number, actionId: number, base?: string): Promise<void> {
     const api = useApi();
-    await api(`/ai/chats/${sessionId}/actions/${actionId}/reject`, { method: 'POST' });
+    await api(`${base ?? `/ai/chats/${sessionId}`}/actions/${actionId}/reject`, { method: 'POST' });
   },
 
   async confirmActionBatch(
     sessionId: number,
-    batch: string
+    batch: string,
+    base?: string
   ): Promise<{ executed: number; failed: number[] } | null> {
     const api = useApi();
     const response = await api<ApiEnvelope<{ executed: number; failed: number[] }>>(
-      `/ai/chats/${sessionId}/actions/batches/${batch}/confirm`,
+      `${base ?? `/ai/chats/${sessionId}`}/actions/batches/${batch}/confirm`,
       { method: 'POST' }
     );
     return response?.data || null;
   },
 
-  async rejectActionBatch(sessionId: number, batch: string): Promise<void> {
+  async rejectActionBatch(sessionId: number, batch: string, base?: string): Promise<void> {
     const api = useApi();
-    await api(`/ai/chats/${sessionId}/actions/batches/${batch}/reject`, { method: 'POST' });
+    await api(`${base ?? `/ai/chats/${sessionId}`}/actions/batches/${batch}/reject`, {
+      method: 'POST'
+    });
   },
 
   async uploadFiles(
