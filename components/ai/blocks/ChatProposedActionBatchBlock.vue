@@ -49,7 +49,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, inject, ref } from 'vue';
+import { ACTIONS_BASE } from '@/utils/chatActions';
 import { aiApi, type ProposedActionBatchBlock } from '@/services/api/aiApi';
 import ChatProposedActionBlock from './ChatProposedActionBlock.vue';
 import IconCheck from '~icons/solar/check-circle-bold';
@@ -58,6 +59,7 @@ import IconTag from '~icons/solar/tag-horizontal-bold';
 import IconChevron from '~icons/solar/alt-arrow-down-linear';
 import IconSpinner from '~icons/solar/refresh-linear';
 
+const actionsBase = inject(ACTIONS_BASE, null);
 const props = defineProps<{ block: ProposedActionBatchBlock; sessionId: number }>();
 const emit = defineEmits<{ (e: 'changed'): void }>();
 
@@ -97,7 +99,7 @@ const statusLabel = computed(() =>
 async function confirmAll() {
   busy.value = true;
   try {
-    await aiApi.confirmActionBatch(props.sessionId, props.block.batch);
+    await aiApi.confirmActionBatch(props.sessionId, props.block.batch, actionsBase?.value);
     state.value = 'executed';
     emit('changed');
   } catch {
@@ -110,7 +112,7 @@ async function confirmAll() {
 async function rejectAll() {
   busy.value = true;
   try {
-    await aiApi.rejectActionBatch(props.sessionId, props.block.batch);
+    await aiApi.rejectActionBatch(props.sessionId, props.block.batch, actionsBase?.value);
     state.value = 'rejected';
     emit('changed');
   } catch {

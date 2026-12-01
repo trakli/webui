@@ -122,6 +122,41 @@
           </button>
         </div>
 
+        <div class="upload-notes">
+          <label class="upload-options__label" for="import-notes">
+            <MessageCircle class="upload-notes__label-icon" aria-hidden="true" />
+            {{ t('Tell the assistant about this file') }}
+            <span class="upload-notes__optional">{{ t('Optional') }}</span>
+          </label>
+          <textarea
+            id="import-notes"
+            v-model="notes"
+            class="upload-notes__input"
+            rows="3"
+            maxlength="2000"
+            :placeholder="t('Names on the statement, rows to skip, where money should go')"
+          />
+          <div class="upload-notes__examples" :aria-label="t('Examples')">
+            <button
+              v-for="example in noteExamples"
+              :key="example"
+              type="button"
+              class="upload-notes__chip"
+              @click="addExample(example)"
+            >
+              <PlusIcon class="upload-notes__chip-icon" />
+              {{ example }}
+            </button>
+          </div>
+          <p class="upload-notes__hint">
+            {{
+              t(
+                'This starts a conversation about this import. The assistant replies once the rows are read, and you can keep talking to it while you review.'
+              )
+            }}
+          </p>
+        </div>
+
         <div class="upload-row">
           <div class="upload-options">
             <label class="upload-options__label">{{ t('Document type') }}</label>
@@ -140,7 +175,13 @@
             :disabled="!selectedFile || isAnalyzing"
             @click="handleUpload"
           >
-            {{ isAnalyzing ? t('Analyzing...') : t('Analyze document') }}
+            {{
+              isAnalyzing
+                ? t('Analyzing...')
+                : notes.trim()
+                  ? t('Analyze and start conversation')
+                  : t('Analyze document')
+            }}
           </button>
         </div>
       </div>
@@ -152,13 +193,15 @@
 import {
   Upload as ArrowUpTrayIcon,
   FileText as DocumentIcon,
+  MessageCircle,
+  Plus as PlusIcon,
   X as XMarkIcon
 } from 'lucide-vue-next';
 
 const { t } = useI18n();
 
 const emit = defineEmits<{
-  upload: [file: File, documentType?: string];
+  upload: [file: File, documentType?: string, notes?: string];
 }>();
 
 defineProps<{
@@ -168,6 +211,17 @@ defineProps<{
 const fileInputRef = ref<HTMLInputElement | null>(null);
 const selectedFile = ref<File | null>(null);
 const documentType = ref('');
+const notes = ref('');
+
+const noteExamples = [
+  t('"JOHN M MOMO" on my statement is John Mbah'),
+  t('Skip transactions that were reversed'),
+  t('Put transfers to SAVINGS in my Savings wallet')
+];
+
+const addExample = (example: string) => {
+  notes.value = notes.value.trim() ? `${notes.value.trim()}\n${example}` : example;
+};
 const isDragging = ref(false);
 
 const docTypes = [
@@ -218,7 +272,12 @@ const clearFile = () => {
 
 const handleUpload = () => {
   if (!selectedFile.value) return;
-  emit('upload', selectedFile.value, documentType.value || undefined);
+  emit(
+    'upload',
+    selectedFile.value,
+    documentType.value || undefined,
+    notes.value.trim() || undefined
+  );
 };
 </script>
 
@@ -578,6 +637,99 @@ const handleUpload = () => {
     width: 14px;
     height: 14px;
     color: var(--surface-deep);
+  }
+}
+
+.upload-notes {
+  margin-top: 12px;
+
+  &__label-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: -2px;
+    color: $primary;
+  }
+
+  &__hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: $text-muted;
+  }
+
+  &__optional {
+    margin-left: 6px;
+    font-weight: $font-medium;
+    text-transform: none;
+    letter-spacing: 0;
+    color: $text-muted;
+  }
+
+  &__input {
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 12px;
+    border: 1px solid $border-medium;
+    border-radius: 10px;
+    font: inherit;
+    font-size: $font-size-sm;
+    line-height: 1.45;
+    background-color: $bg-white;
+    color: $text-primary;
+    resize: vertical;
+    transition:
+      border-color $duration-fast $easing-standard,
+      box-shadow $duration-fast $easing-standard;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:hover {
+      border-color: $text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.18);
+    }
+  }
+
+  &__examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  &__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    padding: 4px 10px;
+    border: 1px dashed $border-medium;
+    border-radius: 999px;
+    background: transparent;
+    color: $text-secondary;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color $duration-fast $easing-standard,
+      color $duration-fast $easing-standard;
+
+    &:hover {
+      border-color: $primary;
+      color: $primary;
+    }
+  }
+
+  &__chip-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
   }
 }
 

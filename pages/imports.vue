@@ -1,6 +1,10 @@
 <template>
   <LedgerWorkspace
     class="imports-ledger"
+    :class="{
+      'imports-ledger--assistant': assistantAvailable && isWide,
+      'imports-ledger--focus': focused
+    }"
     :title="t('Imports')"
     :subtitle="ledgerSubtitle"
     :inspector-label="t('Row details')"
@@ -51,7 +55,17 @@
             </span>
           </div>
           <div class="review-header__actions">
-            <button class="btn btn--secondary" @click="handleReset">
+            <button
+              v-if="assistantAvailable && isWide"
+              type="button"
+              class="btn btn--secondary btn--icon"
+              :title="focused ? t('Exit full screen') : t('Full screen')"
+              :aria-pressed="focused"
+              @click="focused = !focused"
+            >
+              <component :is="focused ? Minimize2 : Maximize2" :size="16" aria-hidden="true" />
+            </button>
+            <button v-if="!focused" class="btn btn--secondary" @click="handleReset">
               {{ t('Upload another') }}
             </button>
             <button
@@ -63,7 +77,7 @@
             </button>
             <span v-if="missingWalletCount > 0" class="validation-warning">
               {{
-                t('{count} accepted rows need a wallet (or auto-create)', {
+                t('{count} accepted transactions need a wallet', {
                   count: missingWalletCount
                 })
               }}
@@ -114,13 +128,14 @@
           v-if="currentSession.status !== 'confirmed'"
           :selected-index="selectedIndex"
           :suggestions="suggestions"
+          :flash-ids="flashIds"
           :wallets="wallets"
           :categories="categories"
           :parties="parties"
           :accepted-count="acceptedCount"
           :rejected-count="rejectedCount"
           :pending-count="pendingCount"
-          @select="selectedIndex = $event"
+          @select="selectRow"
           @toggle="toggleSuggestion"
           @edit="editSuggestion"
           @accept-all="acceptAll"
@@ -140,109 +155,155 @@
           @confirm="handleConfirm"
           @cancel="showConfirmDialog = false"
         />
+
+        <ImportAssistant
+          v-if="assistantAvailable && !isWide"
+          ref="assistantRef"
+          mode="sheet"
+          :import-session-id="currentSession.id"
+          :file-name="currentSession.file_name"
+          @settled="refreshSession"
+        />
       </div>
     </div>
 
-    <template #inspector>
-      <template v-if="selectedRow">
-        <h2 class="il-h"><FileText />{{ t('On the statement') }}</h2>
-        <div class="il-title">{{ selectedRow.description || t('No description') }}</div>
-        <dl class="il-kv">
-          <dt>{{ t('Date') }}</dt>
-          <dd>{{ selectedRow.date || t('None') }}</dd>
-          <dt>{{ t('Amount') }}</dt>
-          <dd class="il-num" :class="{ 'il-in': selectedRow.type === 'income' }">
-            {{
-              selectedRow.amount == null
-                ? t('None')
-                : money(
-                    selectedRow.type === 'income' ? selectedRow.amount : -selectedRow.amount,
-                    selectedRow.currency || 'EUR',
-                    locale,
-                    { sign: true }
-                  )
-            }}
-          </dd>
-          <dt>{{ t('Read as') }}</dt>
-          <dd :class="{ 'il-neg': !rowCategory }">{{ rowCategory || t('No category yet') }}</dd>
-          <dt>{{ t('Wallet') }}</dt>
-          <dd>{{ rowWallet || t('None') }}</dd>
-          <dt>{{ t('Confidence') }}</dt>
-          <dd class="il-num">{{ Math.round((selectedRow.confidence || 0) * 100) }}%</dd>
-        </dl>
+    <template v-if="currentSession && !isAnalyzing" #inspector>
+      <div v-if="assistantAvailable && isWide" class="il-tabs" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          class="il-tab"
+          :class="{ 'is-on': inspectorTab === 'assistant' }"
+          :aria-selected="inspectorTab === 'assistant'"
+          @click="inspectorTab = 'assistant'"
+        >
+          <MessageCircle />{{ t('Assistant') }}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="il-tab"
+          :class="{ 'is-on': inspectorTab === 'row' }"
+          :aria-selected="inspectorTab === 'row'"
+          :disabled="!selectedRow"
+          @click="inspectorTab = 'row'"
+        >
+          {{ selectedRow?.date ? t('Row · {date}', { date: selectedRow.date }) : t('Row') }}
+        </button>
+      </div>
 
-        <label v-if="!rowCategory" class="il-field">
-          {{ t('Category') }}
-          <select @change="setRowCategory(($event.target as HTMLSelectElement).value)">
-            <option value="">{{ t('Choose a category') }}</option>
-            <option v-for="category in rowCategoryOptions" :key="category.id" :value="category.id">
-              {{ category.name }}
-            </option>
-          </select>
-        </label>
+      <ImportAssistant
+        v-if="assistantAvailable && isWide"
+        v-show="inspectorTab === 'assistant'"
+        ref="assistantRef"
+        mode="panel"
+        :import-session-id="currentSession!.id"
+        :file-name="currentSession!.file_name"
+        @settled="refreshSession"
+      />
 
-        <div v-if="selectedRow.duplicate" class="il-ins">
-          <Copy />
-          <div>
-            {{
-              t('Matches {description} on {date}, {amount}.', {
-                description: selectedRow.duplicate.transaction_description || t('an entry'),
-                date: selectedRow.duplicate.transaction_date || '',
-                amount:
-                  selectedRow.duplicate.transaction_amount == null
-                    ? ''
-                    : money(
-                        selectedRow.duplicate.transaction_amount,
-                        selectedRow.currency || 'EUR',
-                        locale
-                      )
-              })
-            }}
-            <b>{{ t('Skip it unless you really paid twice.') }}</b>
+      <template v-if="showRowPanel">
+        <template v-if="selectedRow">
+          <h2 class="il-h"><FileText />{{ t('On the statement') }}</h2>
+          <div class="il-title">{{ selectedRow.description || t('No description') }}</div>
+          <dl class="il-kv">
+            <dt>{{ t('Date') }}</dt>
+            <dd>{{ selectedRow.date || t('None') }}</dd>
+            <dt>{{ t('Amount') }}</dt>
+            <dd class="il-num" :class="{ 'il-in': selectedRow.type === 'income' }">
+              {{
+                selectedRow.amount == null
+                  ? t('None')
+                  : money(
+                      selectedRow.type === 'income' ? selectedRow.amount : -selectedRow.amount,
+                      selectedRow.currency || 'EUR',
+                      locale,
+                      { sign: true }
+                    )
+              }}
+            </dd>
+            <dt>{{ t('Read as') }}</dt>
+            <dd :class="{ 'il-neg': !rowCategory }">{{ rowCategory || t('No category yet') }}</dd>
+            <dt>{{ t('Wallet') }}</dt>
+            <dd>{{ rowWallet || t('None') }}</dd>
+            <dt>{{ t('Confidence') }}</dt>
+            <dd class="il-num">{{ Math.round((selectedRow.confidence || 0) * 100) }}%</dd>
+          </dl>
+
+          <label v-if="!rowCategory" class="il-field">
+            {{ t('Category') }}
+            <select @change="setRowCategory(($event.target as HTMLSelectElement).value)">
+              <option value="">{{ t('Choose a category') }}</option>
+              <option
+                v-for="category in rowCategoryOptions"
+                :key="category.id"
+                :value="category.id"
+              >
+                {{ category.name }}
+              </option>
+            </select>
+          </label>
+
+          <div v-if="selectedRow.duplicate" class="il-ins">
+            <Copy />
+            <div>
+              {{
+                t('Matches {description} on {date}, {amount}.', {
+                  description: selectedRow.duplicate.transaction_description || t('an entry'),
+                  date: selectedRow.duplicate.transaction_date || '',
+                  amount:
+                    selectedRow.duplicate.transaction_amount == null
+                      ? ''
+                      : money(
+                          selectedRow.duplicate.transaction_amount,
+                          selectedRow.currency || 'EUR',
+                          locale
+                        )
+                })
+              }}
+              <b>{{ t('Skip it unless you really paid twice.') }}</b>
+            </div>
           </div>
-        </div>
-        <div v-if="selectedRow.duplicate" class="il-actions">
+          <div v-if="selectedRow.duplicate" class="il-actions">
+            <button
+              v-if="selectedRow.status !== 'rejected'"
+              type="button"
+              class="il-btn"
+              @click="toggleSuggestion(selectedRow.index)"
+            >
+              {{ t('Skip') }}
+            </button>
+            <button
+              v-if="selectedRow.status !== 'accepted'"
+              type="button"
+              class="il-btn il-btn--o"
+              @click="toggleSuggestion(selectedRow.index)"
+            >
+              {{ t('Keep it') }}
+            </button>
+          </div>
+
           <button
-            v-if="selectedRow.status !== 'rejected'"
-            type="button"
-            class="il-btn"
-            @click="toggleSuggestion(selectedRow.index)"
-          >
-            {{ t('Skip') }}
-          </button>
-          <button
-            v-if="selectedRow.status !== 'accepted'"
+            v-if="assistantAvailable"
             type="button"
             class="il-btn il-btn--o"
-            @click="toggleSuggestion(selectedRow.index)"
+            @click="askAboutRow"
           >
-            {{ t('Keep it') }}
+            <MessageCircle />{{ t('Ask the assistant about this row') }}
           </button>
-        </div>
-
-        <NuxtLink :to="rowAskLink" class="il-btn il-btn--o"
-          ><MessageCircle />{{ t('Ask the assistant about this row') }}</NuxtLink
-        >
-      </template>
-      <template v-else>
-        <h2 class="il-h"><FileText />{{ t('Imports') }}</h2>
-        <p class="il-muted">
-          {{
-            currentSession
-              ? t('Pick a row to check how it was read.')
-              : t(
-                  'Upload a bank statement, receipt or spreadsheet. Nothing is saved until you confirm.'
-                )
-          }}
-        </p>
+        </template>
+        <template v-else>
+          <h2 class="il-h"><FileText />{{ t('Imports') }}</h2>
+          <p class="il-muted">{{ t('Pick a row to check how it was read.') }}</p>
+        </template>
       </template>
     </template>
   </LedgerWorkspace>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-import { Copy, FileText, MessageCircle } from 'lucide-vue-next';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { Copy, FileText, Maximize2, MessageCircle, Minimize2 } from 'lucide-vue-next';
 import LedgerWorkspace from '@/components/ledger/LedgerWorkspace.vue';
 import { money } from '@/utils/ledgerMoney';
 import ImportUpload from '~/components/imports/ImportUpload.vue';
@@ -250,6 +311,7 @@ import ImportAnalyzing from '~/components/imports/ImportAnalyzing.vue';
 import ImportSessionsList from '~/components/imports/ImportSessionsList.vue';
 import SuggestionReviewTable from '~/components/imports/SuggestionReviewTable.vue';
 import ImportConfirmDialog from '~/components/imports/ImportConfirmDialog.vue';
+import ImportAssistant from '~/components/imports/ImportAssistant.vue';
 import type { AutoCreateOptions } from '~/types/import';
 
 definePageMeta({
@@ -285,8 +347,45 @@ const {
   loadSessions,
   openSession,
   removeSession,
-  reset
+  reset,
+  refreshSession,
+  flashIds
 } = useImports();
+
+const WIDE_QUERY = '(min-width: 1100px)';
+const isWide = ref(true);
+let wideMedia: MediaQueryList | null = null;
+const syncWide = () => {
+  isWide.value = !!wideMedia?.matches;
+};
+onMounted(() => {
+  wideMedia = window.matchMedia(WIDE_QUERY);
+  syncWide();
+  wideMedia.addEventListener('change', syncWide);
+});
+onBeforeUnmount(() => wideMedia?.removeEventListener('change', syncWide));
+
+const assistantAvailable = computed(() => currentSession.value?.status === 'ready');
+const showRowPanel = computed(
+  () => !(assistantAvailable.value && isWide.value && inspectorTab.value === 'assistant')
+);
+const inspectorTab = ref<'assistant' | 'row'>('assistant');
+const focused = ref(false);
+watch([assistantAvailable, isWide], ([available, wide]) => {
+  if (!available || !wide) focused.value = false;
+});
+const leaveFocus = (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && focused.value) focused.value = false;
+};
+onMounted(() => window.addEventListener('keydown', leaveFocus));
+onBeforeUnmount(() => window.removeEventListener('keydown', leaveFocus));
+const assistantRef = ref<InstanceType<typeof ImportAssistant> | null>(null);
+watch(
+  () => currentSession.value?.id,
+  () => {
+    inspectorTab.value = 'assistant';
+  }
+);
 
 const selectedIndex = ref<number | null>(null);
 const selectedRow = computed(
@@ -331,17 +430,20 @@ const ledgerSubtitle = computed(() =>
     ? `${currentSession.value.file_name} · ${t('{count} rows read', { count: suggestions.value.length }, suggestions.value.length)}`
     : ''
 );
-const rowAskLink = computed(() => ({
-  path: '/assistant',
-  query: {
-    ask: selectedRow.value
-      ? t('In my import, how should I record "{description}" for {amount}?', {
-          description: selectedRow.value.description ?? '',
-          amount: selectedRow.value.amount ?? ''
-        })
-      : ''
-  }
-}));
+const selectRow = (index: number) => {
+  selectedIndex.value = index;
+  inspectorTab.value = 'row';
+};
+const askAboutRow = () => {
+  if (!selectedRow.value) return;
+  inspectorTab.value = 'assistant';
+  assistantRef.value?.setDraft(
+    t('In my import, how should I record "{description}" for {amount}?', {
+      description: selectedRow.value.description ?? '',
+      amount: selectedRow.value.amount ?? ''
+    })
+  );
+};
 watch(suggestions, (rows) => {
   if (!rows.some((row) => row.index === selectedIndex.value))
     selectedIndex.value = rows[0]?.index ?? null;
@@ -349,6 +451,31 @@ watch(suggestions, (rows) => {
 
 const showConfirmDialog = ref(false);
 const uploadedFileName = ref('');
+
+const openImportId = useState<number | null>('import-open-id', () => null);
+watch(
+  () => currentSession.value?.id ?? null,
+  (id) => {
+    openImportId.value = id;
+  },
+  { immediate: true }
+);
+onBeforeUnmount(() => {
+  openImportId.value = null;
+});
+
+function openFromQuery() {
+  if (route.query.new) {
+    handleReset();
+    router.replace({ query: {} });
+    return;
+  }
+  const sessionId = Number(route.query.session);
+  if (sessionId) {
+    openSession(sessionId);
+    router.replace({ query: {} });
+  }
+}
 
 // The review table needs wallets/parties/categories to pre-link suggestions to
 // existing records by name match. Make sure the caches are warm before upload.
@@ -361,12 +488,10 @@ onMounted(() => {
   // Deep-link from the chat's import-review card: open that session directly
   // (showing live progress if it's still analyzing). Drop the query param after
   // so a manual refresh lands back on the list instead of re-opening.
-  const sessionId = Number(route.query.session);
-  if (sessionId) {
-    openSession(sessionId);
-    router.replace({ query: {} });
-  }
+  openFromQuery();
 });
+
+watch(() => [route.query.session, route.query.new], openFromQuery);
 
 const duplicatesInAccepted = computed(
   () => suggestions.value.filter((s) => s.status === 'accepted' && s.duplicate !== null).length
@@ -417,9 +542,9 @@ const lowConfidencePercent = computed(() => {
   return Math.round((lowCount / suggestions.value.length) * 100);
 });
 
-const handleUpload = (file: File, documentType?: string) => {
+const handleUpload = (file: File, documentType?: string, notes?: string) => {
   uploadedFileName.value = file.name;
-  analyzeFile(file, documentType);
+  analyzeFile(file, documentType, notes);
 };
 
 // Suggestions arrive with null IDs. Whenever the wallets/parties/categories
@@ -508,6 +633,24 @@ const handleDeleteSession = async (id: number) => {
 <style lang="scss" scoped>
 @use '@/assets/scss/_variables.scss' as *;
 
+@media (min-width: 1100px) {
+  .imports-ledger--assistant.lw--with-inspector {
+    grid-template-columns: minmax(0, 1fr) 420px;
+  }
+}
+
+.imports-ledger--focus {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  height: 100vh;
+  background: var(--ledger-bg);
+
+  &.lw--with-inspector {
+    grid-template-columns: minmax(0, 1fr) 480px;
+  }
+}
+
 .content-area {
   margin-top: 1rem;
   padding: 0;
@@ -559,6 +702,12 @@ const handleDeleteSession = async (id: number) => {
     &:hover {
       background-color: $border-color;
     }
+  }
+
+  &--icon {
+    display: inline-grid;
+    place-items: center;
+    padding: 8px 10px;
   }
 
   &--primary {
@@ -716,6 +865,53 @@ const handleDeleteSession = async (id: number) => {
 .il-chip--warn {
   background: var(--ledger-orange-soft);
   color: var(--ledger-orange-text);
+}
+
+.il-tabs {
+  display: flex;
+  gap: 2px;
+  margin: -18px -18px 0;
+  padding: 8px 10px 0;
+  border-bottom: 1px solid var(--ledger-line);
+}
+
+.il-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  margin-bottom: -1px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ledger-ink-3);
+  cursor: pointer;
+}
+
+.il-tab :deep(svg) {
+  width: 14px;
+  height: 14px;
+}
+
+.il-tab.is-on {
+  border-bottom-color: var(--ledger-brand);
+  font-weight: 600;
+  color: var(--ledger-ink);
+}
+
+.il-tab:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+@media (max-width: 767px) {
+  .il-tabs {
+    margin: -16px -14px 0;
+  }
 }
 
 .il-h {

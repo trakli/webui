@@ -68,72 +68,58 @@
 
       <!-- Work area: conversation, optionally split with the canvas. -->
       <div v-else class="work" :class="{ 'with-canvas': !!openCanvas }">
-        <section class="conversation">
-          <header class="chat-header">
-            <div class="header-left">
-              <button
-                v-if="mode === 'full'"
-                type="button"
-                class="header-icon-btn"
-                :title="t('Toggle history')"
-                @click="sidebarCollapsed = !sidebarCollapsed"
-              >
-                <component :is="sidebarCollapsed ? PanelLeft : PanelLeftClose" :size="16" />
-              </button>
+        <ChatConversation
+          ref="conversation"
+          v-model="input"
+          :messages="currentSession?.messages ?? []"
+          :session-id="currentSession?.id"
+          :disabled="isSending"
+          @submit="handleSubmit"
+          @attach="handleAttach"
+          @reload="reloadCurrent"
+          @open-canvas="onOpenCanvas"
+          @send-message="handleSuggestion"
+        >
+          <template #title>
+            <button
+              v-if="mode === 'full'"
+              type="button"
+              class="header-icon-btn"
+              :title="t('Toggle history')"
+              @click="sidebarCollapsed = !sidebarCollapsed"
+            >
+              <component :is="sidebarCollapsed ? PanelLeft : PanelLeftClose" :size="16" />
+            </button>
 
-              <DiscussionDropdown
-                v-if="mode === 'landing'"
-                :sessions="sessions"
-                :current-id="currentSession?.id ?? null"
-                :current-title="currentSession?.title || t('New chat')"
-                @open="handleOpen"
-                @new="handleNew"
-              />
-              <h2 v-else class="chat-title">{{ currentSession?.title || t('Assistant') }}</h2>
-            </div>
-
-            <div class="header-actions">
-              <button
-                type="button"
-                class="header-icon-btn"
-                :title="t('New chat')"
-                @click="handleNew"
-              >
-                <Plus :size="16" />
-              </button>
-              <button
-                type="button"
-                class="header-icon-btn"
-                :title="isFullscreen ? t('Exit full screen') : t('Full screen')"
-                @click="toggleFullscreen"
-              >
-                <component :is="isFullscreen ? Minimize2 : Maximize2" :size="16" />
-              </button>
-            </div>
-          </header>
-
-          <div ref="chatWindow" class="chat-window">
-            <ChatMessageList
-              v-if="currentSession?.messages?.length"
-              :messages="currentSession.messages"
-              :session-id="currentSession.id"
-              @reload="reloadCurrent"
-              @open-canvas="onOpenCanvas"
-              @send-message="handleSuggestion"
+            <DiscussionDropdown
+              v-if="mode === 'landing'"
+              :sessions="sessions"
+              :current-id="currentSession?.id ?? null"
+              :current-title="currentSession?.title || t('New chat')"
+              @open="handleOpen"
+              @new="handleNew"
             />
-            <ChatEmptyState v-else @pick="handleSuggestion" />
-          </div>
+            <h2 v-else class="chat-title">{{ currentSession?.title || t('Assistant') }}</h2>
+          </template>
 
-          <div class="composer-dock">
-            <ChatComposer
-              ref="composerEl"
-              v-model="input"
-              :disabled="isSending"
-              @submit="handleSubmit"
-              @attach="handleAttach"
-            />
-          </div>
-        </section>
+          <template #actions>
+            <button type="button" class="header-icon-btn" :title="t('New chat')" @click="handleNew">
+              <Plus :size="16" />
+            </button>
+            <button
+              type="button"
+              class="header-icon-btn"
+              :title="isFullscreen ? t('Exit full screen') : t('Full screen')"
+              @click="toggleFullscreen"
+            >
+              <component :is="isFullscreen ? Minimize2 : Maximize2" :size="16" />
+            </button>
+          </template>
+
+          <template #empty>
+            <ChatEmptyState @pick="handleSuggestion" />
+          </template>
+        </ChatConversation>
 
         <CanvasPanel
           v-if="openCanvas"
@@ -149,7 +135,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, type Component } from 'vue';
+import { ref, computed, onMounted, watchEffect, type Component } from 'vue';
 import { History, Plus, Maximize2, Minimize2, PanelLeft, PanelLeftClose } from 'lucide-vue-next';
 import * as lucideIcons from 'lucide-vue-next';
 import { useChatSurface } from '@/composables/useChatSurface';
@@ -158,7 +144,7 @@ import { pickSuggestions, type Suggestion } from '@/utils/landingSuggestions';
 import ChatSidebar from '@/components/ai/ChatSidebar.vue';
 import LedgerLogo from '@/components/ledger/LedgerLogo.vue';
 import ChatComposer from '@/components/ai/ChatComposer.vue';
-import ChatMessageList from '@/components/ai/ChatMessageList.vue';
+import ChatConversation from '@/components/ai/ChatConversation.vue';
 import ChatEmptyState from '@/components/ai/ChatEmptyState.vue';
 import CanvasPanel from '@/components/ai/CanvasPanel.vue';
 import DiscussionDropdown from '@/components/ai/DiscussionDropdown.vue';
@@ -193,6 +179,13 @@ const {
 } = useChatSurface();
 
 const sidebarCollapsed = ref(true);
+
+const conversation = ref<InstanceType<typeof ChatConversation> | null>(null);
+watchEffect(() => {
+  if (!conversation.value) return;
+  chatWindow.value = conversation.value.chatWindow;
+  composerEl.value = conversation.value.composerEl;
+});
 
 const hasConversation = computed(() => (currentSession.value?.messages?.length ?? 0) > 0);
 
@@ -327,8 +320,7 @@ const handleNew = () => {
   margin: 0;
 }
 
-.hero-composer,
-.composer-dock {
+.hero-composer {
   border: 1px solid $border-light;
   border-radius: 16px;
   overflow: hidden;
@@ -408,23 +400,6 @@ const handleNew = () => {
   min-height: 0;
 }
 
-.conversation {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  width: 100%;
-  background: var(--ledger-bg);
-
-  > .chat-header,
-  > .chat-window,
-  > .composer-dock {
-    position: relative;
-    z-index: 1;
-  }
-}
-
 .work.with-canvas {
   .conversation {
     max-width: none;
@@ -442,79 +417,5 @@ const handleNew = () => {
   .work.with-canvas {
     flex-direction: column;
   }
-}
-
-/* One header rule for both modes, matching CanvasPanel's header so the chat and
-   canvas titles always line up. */
-.chat-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $spacing-2;
-  min-height: 52px;
-  padding: 0 $spacing-4;
-  border-bottom: 1px solid $border-light;
-  flex-shrink: 0;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: $spacing-2;
-  min-width: 0;
-}
-
-.chat-title {
-  margin: 0;
-  font-size: $font-size-base;
-  font-weight: $font-medium;
-  color: $text-secondary;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: $spacing-1;
-  flex-shrink: 0;
-}
-
-/* Ghost buttons: they recede until hovered so they don't compete with the chat. */
-.header-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  border: none;
-  background: transparent;
-  color: $text-muted;
-  cursor: pointer;
-  transition: $transition-base;
-
-  &:hover {
-    background: $primary-light;
-    color: $primary;
-  }
-}
-
-/* Full-width scroll area, but the messages stay centered/readable via responsive
-   side padding, so the header divider reads as one clean full-width rule. */
-.chat-window {
-  flex: 1;
-  overflow-y: auto;
-  padding: $spacing-4 max(#{$spacing-3}, calc((100% - 768px) / 2));
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-3;
-  min-height: 0;
-}
-
-.composer-dock {
-  width: min(768px, calc(100% - #{$spacing-3} * 2));
-  margin: 0 auto $spacing-3;
 }
 </style>
