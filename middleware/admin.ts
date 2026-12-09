@@ -1,12 +1,14 @@
 export default defineNuxtRouteMiddleware(async () => {
-  const { user, isAuthenticated, fetchUser } = useAuth();
+  const { user, token, isAuthenticated, fetchUser } = useAuth();
 
-  if (!isAuthenticated.value) {
+  if (!token.value) {
     return navigateTo('/login');
   }
 
-  if (user.value && !('is_admin' in user.value)) {
-    await fetchUser();
+  await fetchUser();
+
+  if (!isAuthenticated.value) {
+    return navigateTo('/login');
   }
 
   if (!user.value?.is_admin) {

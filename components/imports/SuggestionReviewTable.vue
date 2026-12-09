@@ -36,8 +36,16 @@
         </thead>
         <tbody>
           <template v-for="suggestion in suggestions" :key="suggestion.index">
-            <tr :class="rowClass(suggestion)">
+            <tr
+              :class="[
+                rowClass(suggestion),
+                { 'row--selected': suggestion.index === selectedIndex }
+              ]"
+              @click="$emit('select', suggestion.index)"
+              @focusin="$emit('select', suggestion.index)"
+            >
               <td class="col-status">
+                <span class="row-mark" aria-hidden="true" />
                 <input
                   type="checkbox"
                   :checked="suggestion.status === 'accepted'"
@@ -67,6 +75,22 @@
                     )
                   "
                 />
+                <span
+                  v-if="suggestion.matched_rules?.length"
+                  class="why why--rule"
+                  :title="ruleTitle(suggestion)"
+                >
+                  <BookmarkIcon class="why__icon" aria-hidden="true" />
+                  {{ suggestion.skip ? t('Skipped by a saved rule') : t('Matched a saved rule') }}
+                </span>
+                <span v-else-if="suggestion.note_applied" class="why why--note">
+                  <StickyNoteIcon class="why__icon" aria-hidden="true" />
+                  {{
+                    suggestion.skip
+                      ? t('Skipped by your instructions')
+                      : t('Adjusted by your instructions')
+                  }}
+                </span>
               </td>
               <td class="col-amount">
                 <input
@@ -226,10 +250,17 @@ import type { Wallet } from '~/types/wallet';
 import type { Category } from '~/types/category';
 import type { Party } from '~/types/party';
 import { ChevronDownIcon } from '@heroicons/vue/24/outline';
+import { Bookmark as BookmarkIcon, StickyNote as StickyNoteIcon } from 'lucide-vue-next';
 
 const { t } = useI18n();
 
-defineProps<{
+const ruleTitle = (s: SuggestionWithDuplicate) =>
+  (s.matched_rules ?? [])
+    .map((r) => (r.target_name ? `${r.pattern} → ${r.target_name}` : String(r.pattern)))
+    .join('\n');
+
+const props = defineProps<{
+  flashIds?: Set<string>;
   suggestions: SuggestionWithDuplicate[];
   wallets: readonly Wallet[];
   categories: readonly Category[];
@@ -237,9 +268,11 @@ defineProps<{
   acceptedCount: number;
   rejectedCount: number;
   pendingCount: number;
+  selectedIndex?: number | null;
 }>();
 
 const emit = defineEmits<{
+  select: [index: number];
   toggle: [index: number];
   edit: [index: number, edits: Partial<SuggestionWithDuplicate>];
   acceptAll: [];
@@ -273,6 +306,7 @@ const handleIdEdit = (
 const isRowInvalid = (s: SuggestionWithDuplicate) => !s.wallet_id;
 
 const rowClass = (s: SuggestionWithDuplicate) => ({
+  'row--changed': props.flashIds?.has(s.id ?? String(s.index)) ?? false,
   'row--accepted': s.status === 'accepted' && !isRowInvalid(s),
   'row--rejected': s.status === 'rejected',
   'row--invalid': s.status === 'accepted' && isRowInvalid(s)
@@ -312,7 +346,7 @@ const duplicateLabel = (type: string) => {
 
   &__summary {
     font-size: $font-size-sm;
-    color: $text-muted;
+    color: $text-secondary;
     margin-left: auto;
   }
 }
@@ -377,7 +411,9 @@ td {
 }
 
 .col-status {
-  width: 36px;
+  width: 44px;
+  position: relative;
+  padding-left: 14px;
   text-align: center;
 }
 
@@ -390,18 +426,46 @@ td {
   white-space: nowrap;
 }
 
-.row--accepted {
-  background-color: rgba(var(--color-success-rgb), 0.04);
+.row--changed td {
+  animation: row-changed 2.5s ease-out;
 }
 
-.row--rejected {
-  background-color: rgba(var(--color-error-rgb), 0.04);
-  opacity: 0.6;
+@keyframes row-changed {
+  0%,
+  40% {
+    background-color: rgba(var(--color-warning-rgb), 0.18);
+  }
 }
 
-.row--invalid {
-  background-color: rgba(var(--color-error-rgb), 0.08);
-  border-left: 3px solid $error-color;
+.row-mark {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 3px;
+  height: 18px;
+  border-radius: 999px;
+  background: transparent;
+  transform: translateY(-50%);
+}
+
+.row--invalid .row-mark {
+  background: $error-color;
+}
+
+tr.row--selected {
+  background-color: rgba(var(--color-primary-rgb), 0.05);
+
+  .row-mark {
+    background: $primary;
+  }
+}
+
+.row--rejected .inline-edit {
+  color: $text-secondary;
+}
+
+.row--rejected td:nth-child(3) .inline-edit {
+  text-decoration: line-through;
 }
 
 .inline-edit {
@@ -436,11 +500,38 @@ td {
   }
 }
 
+.why {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: $font-semibold;
+  white-space: nowrap;
+
+  &--rule {
+    background: rgba(var(--color-primary-rgb), 0.1);
+    color: $primary;
+  }
+
+  &--note {
+    background: $warning-bg;
+    color: var(--color-warning-text);
+  }
+
+  &__icon {
+    width: 12px;
+    height: 12px;
+  }
+}
+
 .inline-hint {
   display: block;
   margin-top: 2px;
   font-size: $font-size-xs;
-  color: $text-muted;
+  color: $text-secondary;
 }
 
 select.inline-edit {

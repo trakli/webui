@@ -27,6 +27,17 @@ function makeIntegration(overrides: Partial<Integration>): Integration {
 describe('useExtensionSlots', () => {
   beforeEach(() => {
     mockIntegrations.value = [];
+    vi.stubGlobal('useRouter', () => ({ resolve: () => ({ matched: [{}] }) }));
+  });
+
+  it('hides local links when their plugin route is not installed', () => {
+    vi.stubGlobal('useRouter', () => ({ resolve: () => ({ matched: [] }) }));
+    mockIntegrations.value = [
+      makeIntegration({
+        ui: { slots: ['sidebar.nav'], card: { title: 'Optional plugin', href: '/optional' } }
+      })
+    ];
+    expect(useExtensionSlots().contributionsFor('sidebar.nav').value).toEqual([]);
   });
 
   it('collects only contributions that declare the slot', () => {
@@ -109,6 +120,33 @@ describe('useExtensionSlots', () => {
 
     expect(items.map((c) => c.key)).toEqual(['unset']);
     expect(items[0].configured).toBe(false);
+  });
+
+  it('shows a settings tab only once its layer has registered the tab body', () => {
+    const Tab = defineComponent({ render: () => h('div', 'tab') });
+    mockIntegrations.value = [
+      makeIntegration({
+        key: 'late',
+        ui: {
+          slots: ['settings.tabs'],
+          tab: { key: 'late', title: 'Late', component: 'late.settings', order: 20 }
+        }
+      }),
+      makeIntegration({
+        key: 'early',
+        ui: {
+          slots: ['settings.tabs'],
+          tab: { key: 'early', title: 'Early', component: 'early.settings', order: 10 }
+        }
+      })
+    ];
+    const { contributionsFor, registerComponent } = useExtensionSlots();
+    const tabs = contributionsFor('settings.tabs');
+
+    expect(tabs.value).toEqual([]);
+    registerComponent('late.settings', Tab);
+    registerComponent('early.settings', Tab);
+    expect(tabs.value.map((c) => c.key)).toEqual(['early', 'late']);
   });
 
   it('resolves a component a plugin layer registered for a slot key', () => {

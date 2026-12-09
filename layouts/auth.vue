@@ -1,124 +1,157 @@
 <script setup>
-import AuthCarousel from '@/components/auth/AuthCarousel.vue';
+import { Wallet, UsersRound, MessageCircle } from 'lucide-vue-next';
+import LedgerLogo from '@/components/ledger/LedgerLogo.vue';
 import ThemeToggleButton from '@/components/ThemeToggleButton.vue';
+
+const { t } = useI18n();
 </script>
 
 <template>
-  <div class="page-wrapper">
-    <div class="theme-toggle-wrapper">
-      <ClientOnly>
-        <ThemeToggleButton />
-      </ClientOnly>
-    </div>
-    <div class="auth-container">
-      <ClientOnly>
-        <AuthCarousel class="auth-carousel" />
-      </ClientOnly>
-      <div class="form-container">
-        <slot />
+  <main class="auth">
+    <aside class="auth-aside">
+      <img
+        src="/images/sign-in.webp"
+        alt=""
+        width="1086"
+        height="1448"
+        class="auth-photo"
+        fetchpriority="high"
+      />
+      <NuxtLink to="/" class="auth-aside-logo" aria-label="Trakli">
+        <LedgerLogo />
+      </NuxtLink>
+      <div class="auth-pitch">
+        <h2>{{ t('Know where your money goes, in every wallet and currency.') }}</h2>
+        <ul>
+          <li><Wallet />{{ t('Cash, bank and mobile money in one place.') }}</li>
+          <li><UsersRound />{{ t('Budget together with family or housemates.') }}</li>
+          <li><MessageCircle />{{ t('Ask about your money in plain words.') }}</li>
+        </ul>
       </div>
-    </div>
-    <div class="global-copyright">
-      &copy; {{ new Date().getFullYear() }} Trakli. All Right Reserved
-    </div>
-  </div>
+    </aside>
+
+    <section class="auth-main">
+      <div class="auth-theme">
+        <ClientOnly>
+          <ThemeToggleButton />
+        </ClientOnly>
+      </div>
+      <slot />
+    </section>
+  </main>
 </template>
 
 <style lang="scss" scoped>
-@use '@/assets/scss/_variables.scss' as *;
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ledger-surface, var(--color-bg-white));
+  font-family: var(--ledger-font, inherit);
+}
 
-.page-wrapper {
-  height: 100vh;
+.auth-aside {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
-  overflow-y: auto;
-  position: relative;
-  padding: 0;
-  background-color: $bg-light;
+  justify-content: space-between;
+  gap: 2rem;
+  overflow: hidden;
+  padding: 2.5rem;
+  background: #0c1410;
+  color: #d8e6dd;
+  --ledger-logo-g: #ffffff;
 
   &::before {
     content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('/background-floating-docs.svg') no-repeat center;
-    background-size: cover;
-    z-index: 0;
-    pointer-events: none;
-
-    :root.dark & {
-      filter: invert(1) hue-rotate(180deg);
-      opacity: 0.12;
-    }
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to bottom, rgba(12, 20, 16, 0.55), transparent 22%),
+      linear-gradient(to top, #0c1410 6%, rgba(12, 20, 16, 0.7) 40%, transparent 68%);
   }
 }
 
-.theme-toggle-wrapper {
+.auth-photo {
   position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  z-index: 10;
-
-  @media (max-width: 639px) {
-    top: 1rem;
-    right: 1rem;
-  }
-}
-
-.auth-carousel {
-  @media (max-width: 1023px) {
-    display: none;
-  }
-}
-
-.auth-container {
-  display: flex;
-  max-width: 1440px;
+  inset: 0;
+  z-index: -2;
   width: 100%;
-  margin: 0 auto;
-  padding: 2rem;
-  flex: 1;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.auth-aside-logo :deep(.ledger-logo) {
+  height: 28px;
+}
+
+.auth-pitch {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 30rem;
+
+  h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.9rem;
+    line-height: 1.2;
+    font-weight: 650;
+    text-wrap: balance;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.95rem;
+  }
+
+  li :deep(svg) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: #ff9500;
+  }
+}
+
+.auth-main {
   position: relative;
-  z-index: 1;
-  gap: 2rem;
-
-  @media (max-width: 1023px) {
-    flex-direction: column;
-    padding: 1.5rem 1rem;
-    gap: 1.5rem;
-  }
-
-  @media (max-width: 639px) {
-    padding: 1rem 0.75rem;
-  }
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
 }
 
-.form-container {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.auth-theme {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
 }
 
-.global-copyright {
-  text-align: center;
-  padding: 1rem;
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
+@media (max-width: 899px) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-  @media (max-width: 639px) {
+  .auth-aside {
     display: none;
   }
-}
-</style>
 
-<style lang="scss">
-body:has(.page-wrapper) {
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
+  .auth-main {
+    align-items: start;
+    padding: 4rem 1rem 2rem;
+  }
 }
 </style>

@@ -30,7 +30,8 @@ const handleCallback = async (code) => {
       userCookie.value = response.data.user;
       tokenCookie.value = response.data.token;
 
-      router.push('/onboarding');
+      const pending = usePendingReturn().take();
+      router.push(pending ? { path: '/onboarding', query: { returnTo: pending } } : '/onboarding');
     }
   } catch (error) {
     console.error(`Failed to handle ${driver} callback:`, error);

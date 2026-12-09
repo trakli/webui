@@ -5,6 +5,47 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0-beta.4] - 2026-12-09
+
+Codename: Ailanthus, fourth beta. The web app's version now matches the server's.
+
+### Added
+
+- The Ledger design, now the only design
+- An import assistant: a note at upload starts a conversation about the import,
+  and the assistant changes or skips rows, with undo and saved rules
+- The sub sidebar shows a panel for the current section: settings sections,
+  recent imports, or wallets and spending
+- Shared spaces for family and group finances, with shared budgets
+- Billing, plan and bank connection screens, with plugin billing in shared spaces
+- Sign in with a code sent by email
+- Approving apps such as Claude and ChatGPT that connect to Trakli
+- Admin console with user insights, engagement and shared analytics
+- Plugins can add settings tabs and optional pages
+- Onboarding offers to bring transactions in, by importing a file or connecting an
+  account, instead of ending on an empty dashboard. Connectors come from the
+  integrations the server advertises, so a new one appears here on its own
+
+### Changed
+
+- Assistant confirmation cards name what they will change and show the fields at
+  rest, opening a form only when someone chooses to edit; changes proposed
+  together arrive as one card confirmed in a single click
+- A transaction takes a single category rather than a growing list of chips; one
+  saved earlier keeps its first category when saved again
+- Every form offers the shared currency list, covering the rupee, real, rupiah,
+  peso, dong, lira, zloty, hryvnia and more, rather than three hardcoded lists
+
+### Fixed
+
+- Workspace navigation fits on phones and is cleared on logout
+- Workspace checkout returns to the plan screen
+- The feedback send button submits the form
+- Someone just granted admin sees the admin area immediately instead of waiting
+  for their session to expire
+- A hiccup while re-reading the signed-in user no longer signs them out; only an
+  actual rejection ends a session
+
 ## [2.0.0-beta.1] - 2026-07-11
 
 ### Added

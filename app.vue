@@ -13,6 +13,8 @@ const layoutKey = computed(() => route.meta.layout || 'default');
 
 const { initTheme } = useTheme();
 
+useHead({ htmlAttrs: { 'data-design': 'ledger' } });
+
 onMounted(() => {
   initTheme();
 });

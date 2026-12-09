@@ -1,16 +1,17 @@
 <template>
-  <div>
-    <TransactionsContentSection />
-  </div>
+  <SpaceTransactions v-if="isShared" />
+  <LedgerTransactions v-else />
 </template>
 
 <script setup>
-import TransactionsContentSection from '@/components/transactions/TransactionsContentSection.vue';
+import SpaceTransactions from '@/components/space/SpaceTransactions.vue';
+import LedgerTransactions from '@/components/ledger/transactions/LedgerTransactions.vue';
+
+const { isShared } = useActiveSpace();
 
 definePageMeta({
   layout: 'dashboard',
-  middleware: 'auth'
+  middleware: 'auth',
+  ledgerFrame: true
 });
 </script>
-
-<style lang="scss" scoped></style>

@@ -6,7 +6,12 @@
     </div>
 
     <div class="settings-card">
-      <TTabs v-model:active-tab="activeTab" :tabs="tabs">
+      <TTabs
+        class="settings-tabs"
+        :active-tab="activeTab"
+        :tabs="tabs"
+        @update:active-tab="selectTab"
+      >
         <template #account>
           <SettingsAccount @open-password-modal="showPasswordModal = true" />
         </template>
@@ -27,11 +32,18 @@
             <ExtensionSlot name="settings.integrations" />
           </div>
         </template>
+        <template #import-rules>
+          <SettingsImportRules />
+        </template>
         <template #connections>
           <SettingsConnections />
         </template>
-        <template v-for="contribution in pluginTabs" :key="contribution.key" #[contribution.key]>
-          <DescriptorRenderer :contribution="contribution" />
+        <template
+          v-for="contribution in pluginTabs"
+          :key="contribution.key"
+          #[contribution.ui.tab.key]
+        >
+          <component :is="resolveComponent(contribution.ui.tab.component)" />
         </template>
       </TTabs>
     </div>
@@ -41,8 +53,9 @@
 </template>
 
 <script setup>
-import { ref, computed, markRaw } from 'vue';
-import { Settings, Globe, Wallet, Sun, User, Bell, Puzzle, Bot } from 'lucide-vue-next';
+import { ref, computed } from 'vue';
+import { Settings } from 'lucide-vue-next';
+import { selectedSettingsTab } from '~/utils/settingsTabs';
 import TTabs from '@/components/TTabs.vue';
 import SettingsAccount from '@/components/settings/SettingsAccount.vue';
 import SettingsConnections from '@/components/settings/SettingsConnections.vue';
@@ -50,10 +63,10 @@ import SettingsGeneral from '@/components/settings/SettingsGeneral.vue';
 import SettingsWallets from '@/components/settings/SettingsWallets.vue';
 import SettingsDisplay from '@/components/settings/SettingsDisplay.vue';
 import SettingsNotifications from '@/components/settings/SettingsNotifications.vue';
+import SettingsImportRules from '@/components/settings/SettingsImportRules.vue';
 import PasswordModal from '@/components/settings/PasswordModal.vue';
 import ExtensionSlot from '@/components/extensions/ExtensionSlot.vue';
-import DescriptorRenderer from '@/components/extensions/DescriptorRenderer.vue';
-import { useExtensionSlots } from '@/composables/useExtensionSlots';
+import { useSettingsTabs } from '@/composables/useSettingsTabs';
 
 const { t } = useI18n();
 
@@ -63,29 +76,29 @@ definePageMeta({
 });
 
 const showPasswordModal = ref(false);
-const activeTab = ref('account');
+const route = useRoute();
+const router = useRouter();
 
-const { contributionsFor } = useExtensionSlots();
-const pluginTabs = contributionsFor('settings.tabs');
+const { tabs, pluginTabs, resolveComponent } = useSettingsTabs();
 
-const tabs = computed(() => [
-  { id: 'account', label: t('Account'), icon: markRaw(User) },
-  { id: 'general', label: t('General'), icon: markRaw(Globe) },
-  { id: 'wallets', label: t('Wallets'), icon: markRaw(Wallet) },
-  { id: 'display', label: t('Display'), icon: markRaw(Sun) },
-  { id: 'notifications', label: t('Notifications'), icon: markRaw(Bell) },
-  { id: 'connections', label: t('Connected AI clients'), icon: markRaw(Bot) },
-  { id: 'integrations', label: t('Integrations'), icon: markRaw(Puzzle) },
-  ...pluginTabs.value.map((contribution) => ({
-    id: contribution.key,
-    label: contribution.ui.card?.title || contribution.integration.name,
-    icon: markRaw(Puzzle)
-  }))
-]);
+const activeTab = computed(() =>
+  selectedSettingsTab(
+    route.query,
+    tabs.value.map((tab) => tab.id)
+  )
+);
+
+const selectTab = (tab) => router.replace({ query: { tab } });
 </script>
 
 <style lang="scss" scoped>
 @use '@/assets/scss/_variables.scss' as *;
+
+@media (min-width: 1200px) {
+  .settings-tabs :deep(.tabs-header) {
+    display: none;
+  }
+}
 
 .settings-page {
   width: 100%;
