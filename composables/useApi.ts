@@ -1,14 +1,16 @@
+import { authToken } from '~/utils/auth';
+
 let isRedirectingToLogin = false;
 
 export const useApi = () => {
   const config = useRuntimeConfig();
-  const tokenCookie = useCookie('auth.token');
+  const token = authToken();
   const localeCookie = useCookie('i18n_redirected');
 
   return $fetch.create({
     baseURL: config.public.apiBase as string,
     headers: {
-      ...(tokenCookie.value ? { Authorization: `Bearer ${tokenCookie.value}` } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       'Accept-Language': localeCookie.value || 'en'
     },
 

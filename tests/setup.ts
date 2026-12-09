@@ -16,8 +16,9 @@ vi.stubGlobal('useI18n', () => ({
   setLocale: vi.fn()
 }));
 
-// Nuxt auto-import used by checkAuth() at module load in some composables.
+// Nuxt auto-imports used by checkAuth() at module load in some composables.
 vi.stubGlobal('useCookie', () => ({ value: null }));
+vi.stubGlobal('useState', () => ({ value: undefined }));
 
 // Nuxt routing auto-imports used by components under test.
 vi.stubGlobal('useRoute', () => ({ query: {}, params: {}, path: '/' }));
