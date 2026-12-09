@@ -76,7 +76,7 @@
         >
           <option value="">{{ t('Select currency') }}</option>
           <option v-for="currency in CURRENCIES" :key="currency.code" :value="currency.code">
-            {{ currency.code }} - {{ currency.name }}
+            {{ currency.code }} - {{ currencyName(currency.code, locale) }}
           </option>
         </select>
         <div v-if="currencyError" class="error-text">{{ t('Please select a currency.') }}</div>
@@ -128,9 +128,9 @@ import IconPicker from './IconPicker.vue';
 import * as lucideIcons from 'lucide-vue-next';
 import { ImagePlus, X } from 'lucide-vue-next';
 import { useSharedData } from '@/composables/useSharedData';
-import { CURRENCIES } from '@/utils/currencies';
+import { CURRENCIES, currencyName } from '@/utils/currencies';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const props = defineProps({
   editingItem: {

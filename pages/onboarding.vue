@@ -53,7 +53,7 @@
                 <select v-model="selectedCountry" class="country-select">
                   <option value="">{{ $t('Select your country') }}</option>
                   <option v-for="country in countries" :key="country.code" :value="country.name">
-                    {{ country.name }}
+                    {{ country.label }}
                   </option>
                 </select>
               </div>
@@ -169,7 +169,7 @@
                         :key="currency.code"
                         :value="currency.code"
                       >
-                        {{ currency.code }} - {{ currency.name }}
+                        {{ currency.code }} - {{ currencyName(currency.code, locale) }}
                       </option>
                     </select>
                   </div>
@@ -183,7 +183,7 @@
                       :key="currency.code"
                       :value="currency.code"
                     >
-                      {{ currency.code }} - {{ currency.name }}
+                      {{ currency.code }} - {{ currencyName(currency.code, locale) }}
                     </option>
                   </select>
                   <p class="currency-note">{{ $t('Used for displaying totals and reports.') }}</p>
@@ -387,10 +387,10 @@ import DescriptorRenderer from '@/components/extensions/DescriptorRenderer.vue';
 import configurationsApi from '@/services/api/configurationsApi';
 import { CONFIGURATION_KEYS } from '@/utils/configurationKeys';
 import { getCountries } from '@/utils/countries';
-import { CURRENCIES } from '@/utils/currencies';
+import { CURRENCIES, currencyName } from '@/utils/currencies';
 import { categoriesApi } from '@/services/api/categoriesApi';
 
-const { setLocale } = useI18n();
+const { setLocale, t, locale } = useI18n();
 
 definePageMeta({
   layout: 'onboarding',
@@ -481,7 +481,7 @@ const transactionCount = computed(() => 0);
 // Language setup
 const selectedLanguage = ref('en');
 const selectedCountry = ref('');
-const countries = getCountries();
+const countries = computed(() => getCountries(locale.value));
 const availableLanguages = [
   { code: 'en', name: 'English', flag: '🇺🇸' },
   { code: 'es', name: 'Español', flag: '🇪🇸' },
@@ -627,7 +627,7 @@ const completeOnboarding = async () => {
         const createdRes = await createWallet({
           name,
           type: 'cash',
-          description: 'Created during onboarding',
+          description: t('Created during onboarding'),
           currency: selectedCurrency.value
         }).catch(() => ({
           data: null
@@ -666,7 +666,7 @@ const completeOnboarding = async () => {
         const createdRes = await createWallet({
           name,
           type: 'cash',
-          description: 'Created during onboarding',
+          description: t('Created during onboarding'),
           currency: newWalletCurrency.value
         }).catch(() => ({
           data: null
@@ -719,7 +719,7 @@ const completeOnboarding = async () => {
         .catch(() => null);
     }
 
-    showSuccess('Welcome to Trakli!', "You're ready to take control of your finances!");
+    showSuccess(t('Welcome to Trakli!'), t("You're ready to take control of your finances!"));
 
     // Always proceed with navigation
     localStorage.setItem('onboarding-completed', 'true');

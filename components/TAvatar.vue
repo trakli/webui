@@ -7,7 +7,7 @@
       :aria-expanded="isOpen"
       @click="toggle"
     >
-      <img :src="imageUrl" alt="User Avatar" class="avatar-image" />
+      <img :src="imageUrl" :alt="t('Profile picture')" class="avatar-image" />
       <div v-if="showSpace && user" class="space-info">
         <span class="space-user">{{ user.first_name }}</span>
         <span class="space-name">
@@ -24,7 +24,7 @@
     <Transition name="dropdown">
       <div v-if="isOpen" class="avatar-dropdown">
         <div v-if="user" class="dropdown-header">
-          <img :src="imageUrl" alt="User Avatar" class="header-avatar" />
+          <img :src="imageUrl" :alt="t('Profile picture')" class="header-avatar" />
           <div class="header-info">
             <p class="header-name">{{ user.first_name }} {{ user.last_name }}</p>
             <p class="header-email">{{ user.email }}</p>

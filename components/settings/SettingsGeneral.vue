@@ -37,9 +37,9 @@ import { ref, watch, onMounted, computed } from 'vue';
 import { Save } from 'lucide-vue-next';
 import configurationsApi from '@/services/api/configurationsApi';
 import { CONFIGURATION_KEYS } from '@/utils/configurationKeys';
-import { CURRENCIES } from '@/utils/currencies';
+import { CURRENCIES, currencyName } from '@/utils/currencies';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const props = defineProps({
   isEditMode: { type: Boolean, default: false }
@@ -54,7 +54,9 @@ const languages = [
   { code: 'it', label: 'Italiano' }
 ];
 
-const currencies = CURRENCIES.map((c) => ({ code: c.code, label: c.name }));
+const currencies = computed(() =>
+  CURRENCIES.map((c) => ({ code: c.code, label: currencyName(c.code, locale.value) }))
+);
 
 const languageCode = ref('en');
 const currencyCode = ref('USD');
@@ -66,7 +68,7 @@ const languageLabel = computed(() => {
 });
 
 const currencyLabel = computed(() => {
-  const found = currencies.find((c) => c.code === currencyCode.value);
+  const found = currencies.value.find((c) => c.code === currencyCode.value);
   return found ? found.label : currencyCode.value;
 });
 

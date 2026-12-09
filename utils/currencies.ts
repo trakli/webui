@@ -57,3 +57,17 @@ export const CURRENCIES = [
 ] as const;
 
 export type CurrencyCode = (typeof CURRENCIES)[number]['code'];
+
+const displayNames = new Map<string, Intl.DisplayNames | null>();
+
+export function currencyName(code: string, locale: string): string {
+  const fallback = CURRENCIES.find((c) => c.code === code)?.name ?? code;
+  if (!displayNames.has(locale)) {
+    try {
+      displayNames.set(locale, new Intl.DisplayNames([locale], { type: 'currency' }));
+    } catch {
+      displayNames.set(locale, null);
+    }
+  }
+  return displayNames.get(locale)?.of(code) ?? fallback;
+}

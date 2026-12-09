@@ -59,6 +59,7 @@ const shouldShowWizard = computed(() => {
 });
 
 const { showSuccess } = useNotifications();
+const { t } = useI18n();
 
 const handleWizardAction = (action) => {
   const actionRoutes = {
@@ -75,7 +76,7 @@ const handleWizardAction = (action) => {
 
 const handleCompleteOnboarding = () => {
   localStorage.setItem('onboarding-completed', 'true');
-  showSuccess('Welcome to Trakli!', "You're all set to start tracking your finances.");
+  showSuccess(t('Welcome to Trakli!'), t("You're all set to start tracking your finances."));
 };
 
 definePageMeta({
