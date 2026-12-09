@@ -1099,5 +1099,6 @@
   "and {count} more": "und {count} weitere | und {count} weitere",
   "None": "Keine",
   "Status": "Status",
-  "{count} accepted transactions need a wallet": "{count} angenommene Transaktionen brauchen eine Geldbörse"
+  "{count} accepted transactions need a wallet": "{count} angenommene Transaktionen brauchen eine Geldbörse",
+  "Message not sent": "Nachricht nicht gesendet"
 }

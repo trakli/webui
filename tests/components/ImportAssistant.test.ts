@@ -36,6 +36,11 @@ vi.mock('~/composables/useSharedData', () => ({
   })
 }));
 
+const mockShowError = vi.fn();
+vi.mock('~/composables/useNotifications', () => ({
+  useNotifications: () => ({ showError: (...a: unknown[]) => mockShowError(...a) })
+}));
+
 const stubs = {
   ChatMessageList: {
     props: ['messages'],
@@ -140,5 +145,53 @@ describe('ImportAssistant', () => {
     expect(mockLoadCategories).toHaveBeenCalledWith(true);
     expect(mockLoadWallets).toHaveBeenCalledWith(true);
     expect(mockGet).toHaveBeenCalledTimes(2);
+    expect(w.emitted('settled')).toHaveLength(1);
+  });
+
+  it('keeps polling a pending reply after one failed check', async () => {
+    mockGet
+      .mockResolvedValueOnce(captured.pending.data)
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce(captured.completed.data);
+    const w = mountPanel();
+    await flushPromises();
+
+    await vi.advanceTimersByTimeAsync(2500 * 2);
+    await flushPromises();
+
+    expect(mockGet).toHaveBeenCalledTimes(3);
+    expect(w.text()).toContain('assistant:completed');
+    expect(w.emitted('settled')).toHaveLength(1);
+  });
+
+  it('ignores a conversation that arrives after switching to another import', async () => {
+    let finishOld: (value: unknown) => void = () => {};
+    mockGet
+      .mockReturnValueOnce(new Promise((resolve) => (finishOld = resolve)))
+      .mockResolvedValueOnce(captured.completed.data);
+    const w = mountPanel();
+
+    await w.setProps({ importSessionId: captured.session_id + 1 });
+    await flushPromises();
+    finishOld(captured.pending.data);
+    await flushPromises();
+
+    expect(mockGet).toHaveBeenLastCalledWith(captured.session_id + 1);
+    expect(w.text()).toContain('assistant:completed');
+    expect(w.text()).not.toContain('assistant:pending');
+  });
+
+  it('keeps the question and says so when it could not be sent', async () => {
+    mockGet.mockResolvedValue({ id: captured.pending.data.id, messages: [] });
+    mockAsk.mockRejectedValue(new Error('offline'));
+    const w = mountPanel();
+    await flushPromises();
+
+    (w.vm as unknown as { setDraft: (text: string) => void }).setDraft('Skip reversals');
+    await w.find('form').trigger('submit');
+    await flushPromises();
+
+    expect(mockShowError).toHaveBeenCalledWith('Message not sent', expect.any(String));
+    expect((w.find('input').element as HTMLInputElement).value).toBe('Skip reversals');
   });
 });

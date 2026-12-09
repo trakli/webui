@@ -112,6 +112,7 @@ const props = defineProps<{
     rows?: ChangedRow[];
   };
 }>();
+const emit = defineEmits<{ changed: [] }>();
 
 const COLLAPSED = 3;
 const expanded = ref(false);
@@ -176,6 +177,7 @@ const undo = async () => {
     restored.value = result.restored.length;
     kept.value = result.kept.length;
     state.value = 'undone';
+    emit('changed');
   } catch (err) {
     failure.value = extractApiErrors(err);
   } finally {
