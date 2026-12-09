@@ -33,6 +33,9 @@ jobs:
       - name: Run format check
         run: npm run format:check
 
+      - name: Check translations
+        run: npm run check:i18n
+
   test:
     name: Test
     runs-on: ubuntu-latest

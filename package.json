@@ -18,6 +18,7 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "check:plugins": "node scripts/check-plugin-layers.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
     "screenshots": "pagebeam shoot --target local"
   },
   "dependencies": {
