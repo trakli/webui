@@ -54,7 +54,7 @@ onMounted(() => {
     <div class="loading-content">
       <Logo size="large" />
       <div class="spinner" />
-      <p class="loading-text">Finalizing your login...</p>
+      <p class="loading-text">{{ $t('Finalizing your login...') }}</p>
     </div>
   </div>
 </template>

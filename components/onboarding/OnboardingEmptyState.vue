@@ -143,7 +143,7 @@ const onboardingConfigs = {
       'Start tracking transactions'
     ],
     primaryAction: 'Add First Wallet',
-    tip: 'Start with your main bank account - you can add more wallets later!'
+    tip: 'Start with your main bank account. You can add more wallets later!'
   },
   categories: {
     title: 'Organize Your Money with Categories',
@@ -155,7 +155,7 @@ const onboardingConfigs = {
       'Use them when adding transactions'
     ],
     primaryAction: 'Add First Category',
-    tip: "Don't worry about getting it perfect - you can always add more categories later!"
+    tip: "Don't worry about getting it perfect. You can always add more categories later!"
   },
   transactions: {
     title: 'Ready to Track Your First Transaction?',
@@ -180,7 +180,7 @@ const onboardingConfigs = {
       'Use them in transactions for better insights'
     ],
     primaryAction: 'Add First Party',
-    tip: 'Start with your most frequent payees - your employer, grocery store, or landlord!'
+    tip: 'Start with your most frequent payees: your employer, grocery store, or landlord!'
   },
   groups: {
     title: 'Organize with Smart Groups',
@@ -192,14 +192,14 @@ const onboardingConfigs = {
       'Track group budgets and spending'
     ],
     primaryAction: 'Add First Group',
-    tip: 'Think of groups as project folders for your money - perfect for tracking specific goals!'
+    tip: 'Think of groups as project folders for your money, perfect for tracking specific goals!'
   },
   budgets: {
     title: 'Take Control of Your Spending',
     subtitle:
-      "Budgets put a cap on what you spend in a category, group, or wallet — and tell you when you're drifting off track before the month is over.",
+      "Budgets put a cap on what you spend in a category, group, or wallet, and tell you when you're drifting off track before the month is over.",
     steps: [
-      'Pick what to budget — a category, group, or even a specific wallet',
+      'Pick what to budget: a category, group, or even a specific wallet',
       'Set an amount and period (weekly, monthly, yearly, or a custom range)',
       'Choose whether unused amounts roll over to the next period',
       "Get alerts as you approach the limit, and forecast warnings when you're on pace to breach"

@@ -53,7 +53,7 @@
             :key="s.text"
             type="button"
             class="suggestion"
-            @click="handleSuggestion(s.text)"
+            @click="handleSuggestion(t(s.text))"
           >
             <component
               :is="iconFor(s.icon)"
@@ -61,7 +61,7 @@
               class="suggestion-icon"
               :size="15"
             />
-            <span>{{ s.text }}</span>
+            <span>{{ t(s.text) }}</span>
           </button>
         </div>
       </div>

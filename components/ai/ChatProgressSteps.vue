@@ -1,5 +1,5 @@
 <template>
-  <div class="chat-progress" aria-label="AI is working">
+  <div class="chat-progress" :aria-label="t('The assistant is working')">
     <div
       v-for="(step, i) in steps"
       :key="i"
@@ -19,6 +19,8 @@ import { Check } from 'lucide-vue-next';
 defineProps<{
   steps: string[];
 }>();
+
+const { t } = useI18n();
 </script>
 
 <style lang="scss" scoped>
