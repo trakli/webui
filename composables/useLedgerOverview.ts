@@ -38,6 +38,22 @@ let statsKey = '';
 let detailKey = '';
 let statsRun = 0;
 let detailRun = 0;
+let detailLoadedKey = '';
+let statsInFlight: Promise<void> | null = null;
+let detailInFlight: Promise<void> | null = null;
+
+async function share(
+  promise: Promise<void>,
+  set: (p: Promise<void> | null) => void,
+  get: () => Promise<void> | null
+) {
+  set(promise);
+  try {
+    await promise;
+  } finally {
+    if (get() === promise) set(null);
+  }
+}
 
 const people = (
   rows: { id?: number | string; name: string; amount: number }[] | undefined
@@ -78,29 +94,48 @@ export function useLedgerOverview() {
     if (typeof window === 'undefined' || !checkAuth()) return;
     const w = span.value;
     const key = `${period.value}:${isoDate(w.today)}`;
-    if (!force && key === statsKey && stats.value) return;
+    if (!force && key === statsKey && (stats.value || statsInFlight))
+      return statsInFlight ?? undefined;
     statsKey = key;
     const run = ++statsRun;
     statsLoading.value = true;
-    const [current, previous] = await Promise.all([
-      fetchStats(w.start, w.today),
-      fetchStats(w.prevStart, w.prevToday)
-    ]);
-    if (run !== statsRun) return;
-    stats.value = current;
-    prevStats.value = previous;
-    loadedAt.value = new Date();
-    statsLoading.value = false;
+    const load = async () => {
+      const [current, previous] = await Promise.all([
+        fetchStats(w.start, w.today),
+        fetchStats(w.prevStart, w.prevToday)
+      ]);
+      if (run !== statsRun) return;
+      stats.value = current;
+      prevStats.value = previous;
+      loadedAt.value = new Date();
+      statsLoading.value = false;
+    };
+    await share(
+      load(),
+      (p) => (statsInFlight = p),
+      () => statsInFlight
+    );
   }
 
   async function loadDetail(force = false) {
     if (typeof window === 'undefined' || !checkAuth()) return;
+    await shared.loadConfigurations().catch(() => null);
     const w = span.value;
     const key = `${period.value}:${isoDate(w.today)}:${base.value}`;
-    if (!force && key === detailKey && expenses.value.length) return;
+    if (!force && key === detailKey && (detailLoadedKey === key || detailInFlight)) {
+      return detailInFlight ?? undefined;
+    }
     detailKey = key;
     const run = ++detailRun;
     detailLoading.value = true;
+    await share(
+      sweep(run, w),
+      (p) => (detailInFlight = p),
+      () => detailInFlight
+    );
+  }
+
+  async function sweep(run: number, w: ReturnType<typeof periodWindow>) {
     try {
       const { rows, truncated: cut } = await sweepTransactions({
         type: 'expense',
@@ -132,6 +167,7 @@ export function useLedgerOverview() {
       expenses.value = entries;
       unconverted.value = [...missing];
       truncated.value = cut;
+      detailLoadedKey = detailKey;
     } catch (error) {
       if (run === detailRun) console.warn('[ledger] expense sweep failed', error);
     } finally {

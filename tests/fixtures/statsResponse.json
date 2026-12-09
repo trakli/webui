@@ -1,0 +1,136 @@
+{
+  "success": true,
+  "message": "Operation successful",
+  "data": {
+    "currency": "USD",
+    "overview": {
+      "total_balance": 440,
+      "net_worth": 440,
+      "total_income": 0,
+      "total_expenses": 60,
+      "net_cash_flow": -60,
+      "avg_monthly_income": 0,
+      "avg_monthly_expenses": 60,
+      "savings_rate": 0
+    },
+    "period_summary": {
+      "start_date": "2026-12-01",
+      "end_date": "2026-12-09",
+      "days_remaining": 0.27204579725694444,
+      "projected_income": 0,
+      "projected_expenses": 61.87
+    },
+    "activity": {
+      "transaction_count": 3,
+      "unique_parties": 0,
+      "average_income_transaction": 0,
+      "average_expense_transaction": 20,
+      "frequency": {
+        "per_day": 0.33,
+        "per_week": 2.33,
+        "per_month": 3
+      },
+      "busiest_day": "Tuesday",
+      "most_frequent_party": null,
+      "most_used_category": null
+    },
+    "comparisons": {
+      "previous_period": {
+        "income_change_percent": 0,
+        "expense_change_percent": 100,
+        "savings_rate_change": 0
+      }
+    },
+    "top_categories": {
+      "income": [],
+      "expenses": [
+        {
+          "id": "uncategorized",
+          "name": "Uncategorized",
+          "amount": 60,
+          "transaction_count": 3,
+          "percentage": 100
+        }
+      ]
+    },
+    "category_distribution": {
+      "essential": 0,
+      "non_essential": 100,
+      "savings": 0,
+      "investments": 0
+    },
+    "largest_transactions": {
+      "income": null,
+      "expense": {
+        "amount": 30,
+        "description": "Groceries 3",
+        "date": "2026-12-03",
+        "category": null
+      }
+    },
+    "spending_trends": {
+      "current_period": [
+        {
+          "date": "2026-12-01",
+          "amount": 60
+        }
+      ],
+      "previous_period": []
+    },
+    "position": {
+      "earned_income": 0,
+      "cash_balance": 440,
+      "holdings_value": 0,
+      "total_net_worth": 440,
+      "discretionary_spend": 60,
+      "loan_received": 0,
+      "loan_repayment": 0,
+      "debt_owed": 0,
+      "debt_settled": 0,
+      "loans_debt_net": 0,
+      "investment_principal": 0,
+      "investment_returns": 0,
+      "gifts_received": 0,
+      "net_worth_delta": -60
+    },
+    "charts": {
+      "category_spending": [
+        {
+          "id": "uncategorized",
+          "name": "Uncategorized",
+          "amount": 60,
+          "transaction_count": 3,
+          "percentage": 100
+        }
+      ],
+      "income_sources": [],
+      "party_spending": [
+        {
+          "id": "uncategorized",
+          "name": "Uncategorized",
+          "amount": 60,
+          "transaction_count": 3,
+          "percentage": 100
+        }
+      ],
+      "party_income": [],
+      "monthly_cash_flow": [
+        {
+          "period": "2026-12",
+          "income": 0,
+          "expense": 60,
+          "net": -60
+        }
+      ],
+      "expense_by_wallet": [
+        {
+          "wallet_id": 176,
+          "wallet_name": "Cash",
+          "amount": 60,
+          "transaction_count": 3,
+          "percentage": 100
+        }
+      ]
+    }
+  }
+}
