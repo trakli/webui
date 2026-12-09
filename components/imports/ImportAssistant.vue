@@ -57,6 +57,8 @@ import { importsApi } from '~/services/api/importsApi';
 import { importRulesApi } from '~/services/api/importRulesApi';
 import { ACTIONS_BASE } from '~/utils/chatActions';
 import { useSharedData } from '~/composables/useSharedData';
+import { useNotifications } from '~/composables/useNotifications';
+import { extractApiErrors } from '~/utils/apiErrors';
 import ChatConversation from '~/components/ai/ChatConversation.vue';
 import ChatEmptyState from '~/components/ai/ChatEmptyState.vue';
 
@@ -74,6 +76,7 @@ const props = withDefaults(
 const emit = defineEmits<{ settled: [] }>();
 
 const { t } = useI18n();
+const { showError } = useNotifications();
 const open = ref(false);
 const input = ref('');
 const sending = ref(false);
@@ -109,13 +112,20 @@ function stop() {
 
 async function load() {
   stop();
+  const sessionId = props.importSessionId;
   const wasWaiting = waiting();
   const before = replies.value.length;
+  let loaded: ImportConversationMessage[];
   try {
-    replies.value = (await importsApi.getConversation(props.importSessionId)).messages;
+    loaded = (await importsApi.getConversation(sessionId)).messages;
   } catch {
+    if (sessionId === props.importSessionId && (wasWaiting || replies.value.length === 0)) {
+      timer = setTimeout(load, POLL_MS);
+    }
     return;
   }
+  if (sessionId !== props.importSessionId) return;
+  replies.value = loaded;
   if (replies.value.length !== before) scrollToEnd();
   const awaitingOpening = replies.value.length === 0 && openingChecks++ < OPENING_CHECKS;
   if (waiting() || awaitingOpening) {
@@ -128,20 +138,24 @@ async function load() {
 }
 
 async function sendText(text: string) {
-  if (!text.trim() || sending.value) return;
+  if (!text.trim() || sending.value) return false;
   sending.value = true;
   try {
     await importsApi.ask(props.importSessionId, text.trim());
+  } catch (err) {
+    showError(t('Message not sent'), extractApiErrors(err));
+    return false;
   } finally {
     sending.value = false;
   }
   await load();
+  return true;
 }
 
 async function submit() {
   const text = input.value;
   input.value = '';
-  await sendText(text);
+  if (!(await sendText(text)) && !input.value) input.value = text;
 }
 
 const shared = useSharedData();
@@ -162,6 +176,7 @@ async function afterAction() {
     shared.loadWallets(true)
   ]);
   await load();
+  emit('settled');
 }
 
 function setDraft(text: string) {

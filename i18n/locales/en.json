@@ -1935,5 +1935,6 @@
   "Included": "Included",
   "Show all": "Show all",
   "Show fewer": "Show fewer",
-  "and {count} more": "and {count} more | and {count} more"
+  "and {count} more": "and {count} more | and {count} more",
+  "Message not sent": "Message not sent"
 }

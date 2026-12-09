@@ -51,6 +51,7 @@ describe('ChatImportChangeBlock', () => {
     expect(w.text()).toContain('Undid changes to 1 rows');
     expect(w.text()).toContain('1 rows you edited afterwards were left as they are.');
     expect(w.findAll('button')).toHaveLength(0);
+    expect(w.emitted('changed')).toHaveLength(1);
   });
 
   it('offers no undo for an edit made outside a reply', () => {

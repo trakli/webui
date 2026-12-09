@@ -72,7 +72,11 @@
         @select="$emit('send-message', $event)"
       />
       <ChatImportReviewBlock v-else-if="block.type === 'import_review'" :block="block as any" />
-      <ChatImportChangeBlock v-else-if="block.type === 'import_change'" :block="block as any" />
+      <ChatImportChangeBlock
+        v-else-if="block.type === 'import_change'"
+        :block="block as any"
+        @changed="$emit('changed')"
+      />
       <ChatCanvasBlock
         v-else-if="block.type === 'canvas'"
         :block="block as any"
