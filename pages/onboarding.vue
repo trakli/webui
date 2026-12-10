@@ -488,7 +488,8 @@ const availableLanguages = [
   { code: 'fr', name: 'Français', flag: '🇫🇷' },
   { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
   { code: 'pt', name: 'Português', flag: '🇵🇹' },
-  { code: 'it', name: 'Italiano', flag: '🇮🇹' }
+  { code: 'it', name: 'Italiano', flag: '🇮🇹' },
+  { code: 'ar', name: 'العربية', flag: 'ع' }
 ];
 
 // Wallet and currency setup
@@ -768,7 +769,7 @@ onBeforeRouteLeave(() => {
   flex-direction: column;
   gap: 0.4rem;
   margin-top: 1.25rem;
-  text-align: left;
+  text-align: start;
 }
 
 .country-label {

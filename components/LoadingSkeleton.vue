@@ -111,7 +111,7 @@ defineProps({
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    margin-right: 16px;
+    margin-inline-end: 16px;
     flex-shrink: 0;
   }
 

@@ -1,3 +1,5 @@
+import { isolateLtr, isRtl, numberLocale, pageIsRtl } from './bidi';
+
 /**
  * Centralized Currency Utility
  * Provides locale-aware parsing and formatting for currency amounts
@@ -181,15 +183,13 @@ export function formatAmount(amount: string | number, options: FormatAmountOptio
       formatterOptions.compactDisplay = 'short';
     }
 
-    const formatter = new Intl.NumberFormat(locale, formatterOptions);
+    const rtl = isRtl(locale) || pageIsRtl();
+    const formatter = new Intl.NumberFormat(numberLocale(locale), formatterOptions);
     const formattedNumber = formatter.format(value);
+    const text =
+      showCurrency && displayCurrency ? `${formattedNumber} ${displayCurrency}` : formattedNumber;
 
-    // Return with or without currency
-    if (showCurrency && displayCurrency) {
-      return `${formattedNumber} ${displayCurrency}`;
-    }
-
-    return formattedNumber;
+    return rtl ? isolateLtr(text) : text;
   } catch (error) {
     console.error('Error formatting amount:', amount, error);
     // Fallback to simple formatting

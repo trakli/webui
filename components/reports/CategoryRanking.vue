@@ -192,7 +192,7 @@ const max = computed(() => Math.max(1, ...props.buckets.map((b) => b.amount)));
     background: $bg-light;
     border-color: $border-color;
     .row-chevron {
-      transform: translateX(2px);
+      transform: translateX(calc(var(--dir-x) * 2px)) scaleX(var(--dir-x));
       color: $primary;
     }
   }
@@ -209,7 +209,7 @@ const max = computed(() => Math.max(1, ...props.buckets.map((b) => b.amount)));
   font-size: $font-size-xs;
   color: $text-muted;
   font-variant-numeric: tabular-nums;
-  text-align: right;
+  text-align: end;
 }
 
 .row--top .rank-no {

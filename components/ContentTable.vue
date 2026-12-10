@@ -276,7 +276,7 @@ watch(perPage, () => {
 }
 
 .col-action {
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
   width: 96px;
 }
@@ -407,7 +407,7 @@ watch(perPage, () => {
 .list-enter-from,
 .list-leave-to {
   opacity: 0;
-  transform: translateX(30px);
+  transform: translateX(calc(var(--dir-x) * 30px));
 }
 
 .list-leave-active {

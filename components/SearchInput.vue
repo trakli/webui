@@ -63,7 +63,7 @@ const handleInput = () => {
 
 .search-icon {
   position: absolute;
-  left: 8px;
+  inset-inline-start: 8px;
   color: $text-muted;
   width: 14px;
   height: 14px;

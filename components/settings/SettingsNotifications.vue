@@ -284,7 +284,7 @@ const handleSave = async () => {
     }
 
     &:checked + .slider:before {
-      transform: translateX(24px);
+      transform: translateX(calc(var(--dir-x) * 24px));
     }
 
     &:disabled + .slider {
@@ -297,8 +297,8 @@ const handleSave = async () => {
     position: absolute;
     cursor: pointer;
     top: 0;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     bottom: 0;
     background-color: $border-color;
     transition: 0.3s;
@@ -309,7 +309,7 @@ const handleSave = async () => {
       content: '';
       height: 18px;
       width: 18px;
-      left: 3px;
+      inset-inline-start: 3px;
       bottom: 3px;
       background-color: white;
       transition: 0.3s;

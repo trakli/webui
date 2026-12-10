@@ -361,10 +361,10 @@ definePageMeta({
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-right: 1px solid $border-light;
+  border-inline-end: 1px solid $border-light;
 
   @media (max-width: $breakpoint-md) {
-    border-right: none;
+    border-inline-end: none;
     border-bottom: 1px solid $border-light;
   }
 }
@@ -386,7 +386,7 @@ definePageMeta({
 
 .list-search-icon {
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   top: 50%;
   transform: translateY(-50%);
   color: $text-muted;
@@ -447,7 +447,7 @@ definePageMeta({
   &::before {
     content: '';
     position: absolute;
-    left: 4px;
+    inset-inline-start: 4px;
     top: 50%;
     height: 0;
     width: 3px;

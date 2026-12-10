@@ -49,14 +49,14 @@ const tone = computed(() => (space.value ? spaceTone(space.value.id) : 'neutral'
 
   :deep(.button),
   :deep(a) {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   @media (max-width: $breakpoint-sm) {
     :deep(.button),
     :deep(a) {
       width: 100%;
-      margin-left: 0;
+      margin-inline-start: 0;
     }
   }
 }

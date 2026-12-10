@@ -507,7 +507,7 @@ onMounted(load);
 }
 
 .lp-table th {
-  text-align: left;
+  text-align: start;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -596,7 +596,7 @@ onMounted(load);
 }
 
 .lp-r {
-  text-align: right !important;
+  text-align: end !important;
 }
 
 .lp-num {
@@ -677,7 +677,7 @@ onMounted(load);
   list-style: none;
   margin: 0;
   padding: 0 0 0 12px;
-  border-left: 2px solid var(--ledger-line);
+  border-inline-start: 2px solid var(--ledger-line);
 }
 
 .lp-tl li {
@@ -692,7 +692,7 @@ onMounted(load);
 .lp-tl li::before {
   content: '';
   position: absolute;
-  left: -17px;
+  inset-inline-start: -17px;
   top: 11px;
   width: 8px;
   height: 8px;

@@ -13,7 +13,10 @@
     </div>
 
     <div class="steps-container">
-      <div class="steps-track" :style="{ transform: `translateX(-${currentStepIndex * 100}%)` }">
+      <div
+        class="steps-track"
+        :style="{ transform: `translateX(calc(var(--dir-x) * -${currentStepIndex * 100}%))` }"
+      >
         <div v-for="(step, index) in steps" :key="index" class="step-slide">
           <div class="step-content">
             <div class="step-icon">

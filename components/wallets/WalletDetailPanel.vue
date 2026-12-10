@@ -761,8 +761,8 @@ const formatDate = (val) => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  margin-left: 4px;
-  margin-right: 2px;
+  margin-inline-start: 4px;
+  margin-inline-end: 2px;
 
   &--income {
     background: var(--color-income);

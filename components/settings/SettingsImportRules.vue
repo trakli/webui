@@ -306,7 +306,7 @@ const remove = async (rule: ImportRule) => {
     }
 
     &:checked + .slider:before {
-      transform: translateX(18px);
+      transform: translateX(calc(var(--dir-x) * 18px));
     }
 
     &:focus-visible + .slider {
@@ -327,7 +327,7 @@ const remove = async (rule: ImportRule) => {
       content: '';
       height: 16px;
       width: 16px;
-      left: 3px;
+      inset-inline-start: 3px;
       bottom: 3px;
       background-color: white;
       transition: 0.2s;

@@ -177,7 +177,7 @@ watch(() => props.userId, load);
 }
 
 .admin-tag {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0.2rem 0.6rem;
   border-radius: $radius-md;
   background: $primary-light;

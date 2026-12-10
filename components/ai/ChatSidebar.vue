@@ -88,7 +88,7 @@ const groupedSessions = computed(() => {
 @use '@/assets/scss/_variables.scss' as *;
 
 .sessions-pane {
-  border-right: 1px solid $border-light;
+  border-inline-end: 1px solid $border-light;
   display: flex;
   flex-direction: column;
   padding: $spacing-3;

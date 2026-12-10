@@ -63,7 +63,7 @@ const {
 .notifications-container {
   position: fixed;
   top: 1rem;
-  right: 1rem;
+  inset-inline-end: 1rem;
   z-index: 1050;
   display: flex;
   flex-direction: column;
@@ -72,8 +72,8 @@ const {
 
   @media (max-width: $breakpoint-sm) {
     top: 0.5rem;
-    right: 0.5rem;
-    left: 0.5rem;
+    inset-inline-end: 0.5rem;
+    inset-inline-start: 0.5rem;
     max-width: none;
   }
 }
@@ -86,18 +86,18 @@ const {
   background: $bg-white;
   border-radius: $radius-lg;
   box-shadow: $shadow-lg;
-  border-left: 4px solid;
+  border-inline-start: 4px solid;
   cursor: pointer;
   transition: all 0.2s ease;
   animation: slideIn 0.3s ease-out;
 
   &:hover {
-    transform: translateX(-2px);
+    transform: translateX(calc(var(--dir-x) * -2px));
     box-shadow: $shadow-xl;
   }
 
   &--success {
-    border-left-color: $success;
+    border-inline-start-color: $success;
 
     .notification-icon {
       color: $success;
@@ -105,7 +105,7 @@ const {
   }
 
   &--error {
-    border-left-color: $error-color;
+    border-inline-start-color: $error-color;
 
     .notification-icon {
       color: $error-color;
@@ -113,7 +113,7 @@ const {
   }
 
   &--warning {
-    border-left-color: $warning;
+    border-inline-start-color: $warning;
 
     .notification-icon {
       color: $warning;
@@ -121,7 +121,7 @@ const {
   }
 
   &--info {
-    border-left-color: $info;
+    border-inline-start-color: $info;
 
     .notification-icon {
       color: $info;
@@ -132,7 +132,7 @@ const {
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateX(100%);
+    transform: translateX(calc(var(--dir-x) * 100%));
   }
   to {
     opacity: 1;

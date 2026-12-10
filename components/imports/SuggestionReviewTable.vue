@@ -347,7 +347,7 @@ const duplicateLabel = (type: string) => {
   &__summary {
     font-size: $font-size-sm;
     color: $text-secondary;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 
@@ -388,7 +388,7 @@ thead {
 
   th {
     padding: $table-header-padding;
-    text-align: left;
+    text-align: start;
     font-weight: 600;
     color: $text-secondary;
     white-space: nowrap;
@@ -413,7 +413,7 @@ td {
 .col-status {
   width: 44px;
   position: relative;
-  padding-left: 14px;
+  padding-inline-start: 14px;
   text-align: center;
 }
 
@@ -440,7 +440,7 @@ td {
 .row-mark {
   position: absolute;
   top: 50%;
-  left: 6px;
+  inset-inline-start: 6px;
   width: 3px;
   height: 18px;
   border-radius: 999px;
@@ -491,7 +491,7 @@ tr.row--selected {
 
   &--number {
     min-width: 90px;
-    text-align: right;
+    text-align: end;
   }
 
   &--missing {
@@ -644,7 +644,7 @@ select.inline-edit {
   }
 
   &__actions {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   &__btn {

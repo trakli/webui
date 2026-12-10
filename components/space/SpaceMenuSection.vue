@@ -89,7 +89,7 @@ onMounted(() => load().catch(() => {}));
   cursor: pointer;
   font-size: $font-size-sm;
   color: $text-primary;
-  text-align: left;
+  text-align: start;
   transition: background-color 0.2s;
 
   &:hover {
@@ -145,7 +145,7 @@ onMounted(() => load().catch(() => {}));
 .check {
   width: 18px;
   height: 18px;
-  margin-left: auto;
+  margin-inline-start: auto;
   flex-shrink: 0;
   color: $primary;
 }
@@ -153,6 +153,6 @@ onMounted(() => load().catch(() => {}));
 .plus {
   width: 18px;
   height: 18px;
-  margin-left: 5px;
+  margin-inline-start: 5px;
 }
 </style>

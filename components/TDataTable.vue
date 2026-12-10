@@ -97,7 +97,7 @@ const valueAt = (row: Record<string, any>, key: string): unknown =>
     color: $primary-dark;
     font-size: $font-size-xs;
     font-weight: $font-bold;
-    text-align: left;
+    text-align: start;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     white-space: nowrap;
@@ -128,7 +128,7 @@ const valueAt = (row: Record<string, any>, key: string): unknown =>
   }
 
   .text-right {
-    text-align: right;
+    text-align: end;
   }
 
   .text-center {

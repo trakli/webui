@@ -269,7 +269,7 @@ const onLeave = () => {
 .legend {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   list-style: none;
   display: inline-flex;
   gap: $spacing-3;

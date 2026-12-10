@@ -154,7 +154,7 @@ onMounted(() => {
 
 .facts {
   margin: 0 0 $spacing-4;
-  padding-left: $spacing-5;
+  padding-inline-start: $spacing-5;
   color: $text-secondary;
 
   li {

@@ -265,7 +265,7 @@ const formatValue = (value: unknown): string => {
 
 .result-list {
   margin: 0;
-  padding-left: $spacing-4;
+  padding-inline-start: $spacing-4;
 
   li {
     padding: $spacing-1 0;
@@ -291,7 +291,7 @@ const formatValue = (value: unknown): string => {
   th,
   td {
     padding: $spacing-1 $spacing-2;
-    text-align: left;
+    text-align: start;
     border-bottom: 1px solid $primary-muted;
   }
 
