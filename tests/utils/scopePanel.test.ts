@@ -7,6 +7,17 @@ describe('scopePanelFor', () => {
     expect(scopePanelFor('/imports')).toBe('imports');
   });
 
+  it('gives budgets, the lists you manage and shared spaces their own panel', () => {
+    expect(scopePanelFor('/budgets')).toBe('budgets');
+    expect(scopePanelFor('/budgets/4')).toBe('budgets');
+    expect(scopePanelFor('/categories')).toBe('manage');
+    expect(scopePanelFor('/parties')).toBe('manage');
+    expect(scopePanelFor('/groups')).toBe('manage');
+    expect(scopePanelFor('/workspaces')).toBe('spaces');
+    expect(scopePanelFor('/workspaces/family')).toBe('spaces');
+    expect(scopePanelFor('/people')).toBe('spaces');
+  });
+
   it('keeps the money panel on ledger pages', () => {
     expect(scopePanelFor('/dashboard')).toBe('money');
     expect(scopePanelFor('/transactions')).toBe('money');
@@ -18,6 +29,8 @@ describe('scopePanelFor', () => {
     expect(scopePanelFor('/financial-position')).toBeNull();
     expect(scopePanelFor('/holdings/12')).toBeNull();
     expect(scopePanelFor('/reminders')).toBeNull();
+    expect(scopePanelFor('/assistant')).toBeNull();
+    expect(scopePanelFor('/home')).toBeNull();
   });
 
   it('matches whole path segments only', () => {
