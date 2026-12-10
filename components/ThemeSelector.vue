@@ -73,7 +73,7 @@ const selectTheme = (value: ThemeMode) => {
 .theme-dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  inset-inline-end: 0;
   width: 220px;
   background: $bg-white;
   border: 1px solid $border-color;
@@ -84,7 +84,7 @@ const selectTheme = (value: ThemeMode) => {
 
   @media (max-width: $breakpoint-sm) {
     width: calc(100vw - 32px);
-    right: -8px;
+    inset-inline-end: -8px;
   }
 }
 
@@ -115,7 +115,7 @@ const selectTheme = (value: ThemeMode) => {
   cursor: pointer;
   font-size: $font-size-sm;
   color: $text-primary;
-  text-align: left;
+  text-align: start;
   transition: background-color 0.2s;
 
   &:hover {

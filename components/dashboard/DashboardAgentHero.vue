@@ -166,37 +166,37 @@ const dismiss = () => {
   }
   .a1 {
     top: 8%;
-    left: 2%;
+    inset-inline-start: 2%;
     transform: rotate(-12deg);
   }
   .a2 {
     top: 12%;
-    right: 8%;
+    inset-inline-end: 8%;
     transform: rotate(10deg);
   }
   .a3 {
     bottom: 10%;
-    left: 26%;
+    inset-inline-start: 26%;
     transform: rotate(8deg);
   }
   .a4 {
     bottom: 6%;
-    right: 4%;
+    inset-inline-end: 4%;
     transform: rotate(-8deg);
   }
   .a5 {
     top: 40%;
-    left: 40%;
+    inset-inline-start: 40%;
     transform: rotate(6deg);
   }
   .a6 {
     top: 48%;
-    right: 30%;
+    inset-inline-end: 30%;
     transform: rotate(-6deg);
   }
   .a7 {
     top: 4%;
-    left: 48%;
+    inset-inline-start: 48%;
     transform: rotate(12deg);
   }
 }
@@ -204,7 +204,7 @@ const dismiss = () => {
 .hero-dismiss {
   position: absolute;
   top: 8px;
-  right: 8px;
+  inset-inline-end: 8px;
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -233,7 +233,7 @@ const dismiss = () => {
   gap: $spacing-4;
   align-items: center;
   // Keep content clear of the absolute dismiss button in the top-right corner.
-  padding-right: $spacing-6;
+  padding-inline-end: $spacing-6;
 
   @media (max-width: $breakpoint-md) {
     grid-template-columns: 1fr;

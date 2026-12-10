@@ -800,8 +800,8 @@ onUnmounted(() => {
 .bars {
   position: absolute;
   top: 14px;
-  left: 14px;
-  right: 14px;
+  inset-inline-start: 14px;
+  inset-inline-end: 14px;
   display: flex;
   gap: 4px;
   z-index: 6;
@@ -845,8 +845,8 @@ onUnmounted(() => {
 .story-head {
   position: absolute;
   top: 30px;
-  left: 18px;
-  right: 18px;
+  inset-inline-start: 18px;
+  inset-inline-end: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -904,15 +904,15 @@ onUnmounted(() => {
   align-items: center;
 
   &--prev {
-    left: 0;
+    inset-inline-start: 0;
     justify-content: flex-start;
   }
   &--next {
-    right: 0;
+    inset-inline-end: 0;
     justify-content: flex-end;
   }
   &--pause {
-    left: 35%;
+    inset-inline-start: 35%;
     width: 30%;
   }
 
@@ -950,10 +950,10 @@ onUnmounted(() => {
     transform $duration-fast $easing-emphasized;
 
   &--left {
-    transform: translateX(-8px);
+    transform: translateX(calc(var(--dir-x) * -8px));
   }
   &--right {
-    transform: translateX(8px);
+    transform: translateX(calc(var(--dir-x) * 8px));
   }
 }
 
@@ -1059,12 +1059,12 @@ onUnmounted(() => {
     align-items: center;
 
     @media (min-width: $breakpoint-md) {
-      text-align: left;
+      text-align: start;
       align-items: flex-start;
     }
   }
   &.align--left {
-    text-align: left;
+    text-align: start;
     align-items: flex-start;
   }
 }

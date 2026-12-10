@@ -213,7 +213,7 @@ onUnmounted(() => {
 .badge {
   position: absolute;
   top: 2px;
-  right: 2px;
+  inset-inline-end: 2px;
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
@@ -230,7 +230,7 @@ onUnmounted(() => {
 .notification-dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  inset-inline-end: 0;
   width: 360px;
   max-height: 480px;
   background: $bg-white;
@@ -242,7 +242,7 @@ onUnmounted(() => {
 
   @media (max-width: $breakpoint-sm) {
     width: calc(100vw - 32px);
-    right: -8px;
+    inset-inline-end: -8px;
   }
 }
 

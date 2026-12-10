@@ -117,7 +117,7 @@ const filteredExpense = computed(() => props.expenseCategories.filter((b) => mat
 
 .search-ico {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   color: $text-muted;
   pointer-events: none;
 }

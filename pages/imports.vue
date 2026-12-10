@@ -804,7 +804,7 @@ const handleDeleteSession = async (id: number) => {
 
   th,
   td {
-    text-align: left;
+    text-align: start;
     padding: 8px 12px;
     border-bottom: 1px solid $border-light;
   }
@@ -822,7 +822,7 @@ const handleDeleteSession = async (id: number) => {
   }
 
   .num {
-    text-align: right;
+    text-align: end;
   }
 }
 

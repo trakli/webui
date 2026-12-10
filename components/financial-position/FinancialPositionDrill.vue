@@ -247,7 +247,7 @@ watch(() => [props.open, props.group?.key], load, { immediate: true });
 // The back arrow is the primary affordance on mobile; the X sits on the right
 // for desktop muscle memory. Both close.
 .icon-btn--close {
-  margin-left: auto;
+  margin-inline-start: auto;
 
   @media (max-width: $breakpoint-sm) {
     display: none;
@@ -387,7 +387,7 @@ watch(() => [props.open, props.group?.key], load, { immediate: true });
 }
 
 .bucket-total {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: $font-size-sm;
   font-weight: $font-bold;
   font-variant-numeric: tabular-nums;
@@ -487,7 +487,7 @@ watch(() => [props.open, props.group?.key], load, { immediate: true });
 }
 .drawer-enter-from .drawer-panel,
 .drawer-leave-to .drawer-panel {
-  transform: translateX(100%);
+  transform: translateX(calc(var(--dir-x) * 100%));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -187,7 +187,7 @@ const formatTime = (iso: string): string => {
   color: $text-primary;
   border: 1px solid $border-light;
   box-shadow: $elevation-1;
-  border-top-left-radius: 6px;
+  border-start-start-radius: 6px;
 
   &.error {
     background: $bg-white;
@@ -200,7 +200,7 @@ const formatTime = (iso: string): string => {
   background: $primary-light;
   color: $text-primary;
   border: 1px solid $primary-muted;
-  border-top-right-radius: 6px;
+  border-start-end-radius: 6px;
 }
 
 .bubble-meta {

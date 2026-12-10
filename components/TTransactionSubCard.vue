@@ -101,7 +101,7 @@ const _props = defineProps({
   font-weight: $font-bold;
   vertical-align: super;
   line-height: 0;
-  margin-left: 4px;
+  margin-inline-start: 4px;
   position: relative;
   top: -5px;
 
@@ -113,7 +113,7 @@ const _props = defineProps({
   @media (max-width: $breakpoint-sm) {
     font-size: $font-size-xs;
     top: -3px;
-    margin-left: 2px;
+    margin-inline-start: 2px;
   }
 }
 

@@ -66,14 +66,14 @@ const html = computed(() => renderMarkdown(props.text ?? ''));
   :deep(blockquote) {
     margin: 0 0 $spacing-2;
     padding: $spacing-1 $spacing-3;
-    border-left: 3px solid $primary-muted;
+    border-inline-start: 3px solid $primary-muted;
     color: $text-secondary;
   }
 
   :deep(ul),
   :deep(ol) {
     margin: 0 0 $spacing-2;
-    padding-left: $spacing-4;
+    padding-inline-start: $spacing-4;
   }
 
   :deep(li) {
@@ -113,7 +113,7 @@ const html = computed(() => renderMarkdown(props.text ?? ''));
     td {
       padding: $spacing-1 $spacing-2;
       border-bottom: 1px solid $primary-muted;
-      text-align: left;
+      text-align: start;
     }
 
     th {

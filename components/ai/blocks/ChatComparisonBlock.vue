@@ -95,7 +95,7 @@ const columns = computed(() =>
   dd {
     margin: 0;
     font-weight: $font-semibold;
-    text-align: right;
+    text-align: end;
   }
 }
 </style>

@@ -127,17 +127,17 @@ const stats = computed(() => [
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  border-right: 1px solid $border-light;
+  border-inline-end: 1px solid $border-light;
   overflow: hidden;
   min-width: 0;
 
   &:last-child {
-    border-right: none;
+    border-inline-end: none;
   }
 
   @media (max-width: $breakpoint-md) {
     &:nth-child(2n) {
-      border-right: none;
+      border-inline-end: none;
     }
     &:nth-child(-n + 2) {
       border-bottom: 1px solid $border-light;

@@ -316,7 +316,7 @@ const cellTitle = (slot) => {
     &--net {
       font-weight: $font-semibold;
       color: $text-primary;
-      margin-left: auto;
+      margin-inline-start: auto;
     }
   }
 }

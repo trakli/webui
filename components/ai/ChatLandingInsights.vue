@@ -256,6 +256,8 @@ const pickSpotlight = () => {
 const track = ref<HTMLElement | null>(null);
 const activeIndex = ref(0);
 const panelLabels = computed(() => [t('Pulse'), t('Trends')]);
+// A right to left scroller counts scrollLeft down from 0 into negative values.
+const scrollSign = (el: HTMLElement) => (getComputedStyle(el).direction === 'rtl' ? -1 : 1);
 const reducedMotion = () =>
   typeof window !== 'undefined' &&
   !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
@@ -272,12 +274,16 @@ const onScroll = () => {
   scrollRaf = requestAnimationFrame(() => {
     scrollRaf = 0;
     const el = track.value;
-    if (el) activeIndex.value = Math.round(el.scrollLeft / el.clientWidth);
+    if (el) activeIndex.value = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);
   });
 };
 const goTo = (i: number, manual = false) => {
   const el = track.value;
-  if (el) el.scrollTo({ left: i * el.clientWidth, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  if (el)
+    el.scrollTo({
+      left: i * el.clientWidth * scrollSign(el),
+      behavior: reducedMotion() ? 'auto' : 'smooth'
+    });
   measure(i);
   if (manual) bumpAuto();
 };
@@ -401,7 +407,7 @@ onBeforeUnmount(() => {
   background: $bg-light;
   color: $text-primary;
   font-size: $font-size-sm;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition:
     background 0.2s ease,
@@ -521,7 +527,7 @@ onBeforeUnmount(() => {
 
 .stat-art {
   position: absolute;
-  right: -14px;
+  inset-inline-end: -14px;
   bottom: -16px;
   width: 104px;
   height: 104px;
