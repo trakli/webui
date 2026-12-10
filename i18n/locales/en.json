@@ -2223,5 +2223,10 @@
   "No wallets yet. Add a wallet to budget what moves through it.": "No wallets yet. Add a wallet to budget what moves through it.",
   "Show my recent transactions": "Show my recent transactions",
   "What wallet has the most money?": "What wallet has the most money?",
-  "Photo": "Photo"
+  "Photo": "Photo",
+  "Manage": "Manage",
+  "No budgets yet": "No budgets yet",
+  "All spaces": "All spaces",
+  "No shared spaces yet": "No shared spaces yet",
+  "{percent}% used": "{percent}% used"
 }

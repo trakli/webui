@@ -2229,5 +2229,10 @@
   "No wallets yet. Add a wallet to budget what moves through it.": "Aún no hay billeteras. Agrega una billetera para presupuestar el dinero que pasa por ella.",
   "Show my recent transactions": "Muestra mis transacciones recientes",
   "What wallet has the most money?": "¿Qué billetera tiene más dinero?",
-  "Photo": "Foto"
+  "Photo": "Foto",
+  "Manage": "Gestionar",
+  "No budgets yet": "Aún no hay presupuestos",
+  "All spaces": "Todos los espacios",
+  "No shared spaces yet": "Aún no hay espacios compartidos",
+  "{percent}% used": "{percent} % usado"
 }

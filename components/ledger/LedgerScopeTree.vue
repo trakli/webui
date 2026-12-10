@@ -9,6 +9,9 @@ import { computed } from 'vue';
 import MoneyPanel from './scope/MoneyPanel.vue';
 import SettingsPanel from './scope/SettingsPanel.vue';
 import ImportsPanel from './scope/ImportsPanel.vue';
+import BudgetsPanel from './scope/BudgetsPanel.vue';
+import ManagePanel from './scope/ManagePanel.vue';
+import SpacesPanel from './scope/SpacesPanel.vue';
 import { scopePanelFor } from '@/utils/scopePanel';
 
 const { t } = useI18n();
@@ -19,12 +22,18 @@ const panel = computed(() => scopePanelFor(route.path, route.meta.scope));
 const component = computed(() => {
   if (panel.value === 'settings') return SettingsPanel;
   if (panel.value === 'imports') return ImportsPanel;
+  if (panel.value === 'budgets') return BudgetsPanel;
+  if (panel.value === 'manage') return ManagePanel;
+  if (panel.value === 'spaces') return SpacesPanel;
   return MoneyPanel;
 });
 
 const label = computed(() => {
   if (panel.value === 'settings') return t('Settings sections');
   if (panel.value === 'imports') return t('Imports');
+  if (panel.value === 'budgets') return t('Budgets');
+  if (panel.value === 'manage') return t('Manage');
+  if (panel.value === 'spaces') return t('Shared spaces');
   return t('Wallets and spending');
 });
 </script>
@@ -118,7 +127,8 @@ const label = computed(() => {
   background: var(--ledger-surface-2);
 }
 
-:deep(.lt-node[aria-current='page']) {
+:deep(.lt-node[aria-current='page']),
+:deep(.lt-cat[aria-current='page']) {
   background: var(--ledger-surface);
   box-shadow: inset 0 0 0 1px var(--ledger-line);
   color: var(--ledger-ink);
@@ -171,5 +181,9 @@ const label = computed(() => {
   display: block;
   height: 100%;
   background: var(--ledger-brand);
+}
+
+:deep(.lt-bar i.lt-bar--over) {
+  background: var(--ledger-expense);
 }
 </style>

@@ -2229,5 +2229,10 @@
   "No wallets yet. Add a wallet to budget what moves through it.": "Noch keine Geldbörsen. Fügen Sie eine Geldbörse hinzu, um deren Ausgaben zu budgetieren.",
   "Show my recent transactions": "Zeige meine letzten Transaktionen",
   "What wallet has the most money?": "In welcher Geldbörse ist am meisten Geld?",
-  "Photo": "Foto"
+  "Photo": "Foto",
+  "Manage": "Verwalten",
+  "No budgets yet": "Noch keine Budgets",
+  "All spaces": "Alle Bereiche",
+  "No shared spaces yet": "Noch keine geteilten Bereiche",
+  "{percent}% used": "{percent} % verbraucht"
 }
