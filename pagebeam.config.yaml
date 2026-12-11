@@ -176,7 +176,7 @@ tours:
             name: shared-spaces
             caption: Personal finances and shared spaces stay separate
             fullPage: true
-        - click: '.space-card button:has-text("Switch to this space")'
+        - click: '[data-testid="space-switch"]:enabled'
         - wait: '[data-testid="space-kpis"]'
         - shot:
             name: shared-dashboard
