@@ -2224,5 +2224,10 @@
   "No wallets yet. Add a wallet to budget what moves through it.": "لا توجد محافظ بعد. أضف محفظة لوضع ميزانية للأموال التي تمر عبرها.",
   "Show my recent transactions": "اعرض معاملاتي الأخيرة",
   "What wallet has the most money?": "أي محفظة تحتوي على أكبر رصيد؟",
-  "Photo": "صورة"
+  "Photo": "صورة",
+  "Manage": "إدارة",
+  "No budgets yet": "لا توجد ميزانيات بعد",
+  "All spaces": "كل المساحات",
+  "No shared spaces yet": "لا توجد مساحات مشتركة بعد",
+  "{percent}% used": "تم استخدام {percent}%"
 }
