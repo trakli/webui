@@ -13,6 +13,13 @@ type GroupLite = { id: number; name: string };
  * Transaction Mapper Utility
  * Transforms data between API format and Frontend/UI format
  */
+let label = (text: string) => text;
+
+/** Translates the fallback labels given to transactions with no category. Set once the app's translator exists. */
+export function setTransactionLabels(translate: (text: string) => string) {
+  label = translate;
+}
+
 export const transactionMapper = {
   /**
    * Transform API transaction to Frontend format
@@ -79,7 +86,7 @@ export const transactionMapper = {
       party: party?.name || '',
       partyId: party?.id,
       amount: formattedAmount,
-      category: categoryNames || (isTransfer ? 'Transfer' : 'Uncategorized'),
+      category: categoryNames || label(isTransfer ? 'Transfer' : 'Uncategorized'),
       groupId: api.group_id,
       categoryIds: transactionCategories.map((cat) => cat.id),
       wallet: wallet?.name || '',
