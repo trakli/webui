@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Shoots the marketing site's app screenshots in every language, from demo accounts on a database
 // that exists only for the run. Usage:
-//   node scripts/site-screenshots.mjs [--locales fr,ar] [--keep]
+//   node scripts/site-screenshots/run.mjs [--locales fr,ar] [--keep]
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ui = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ui = path.resolve(here, '../..');
 const webservice = path.resolve(ui, '../webservice');
 const website = path.resolve(ui, '../website');
 const work = path.join(ui, '.pagebeam/site');
@@ -29,18 +30,18 @@ const apiPort = Number(process.env.SITE_SHOTS_API_PORT ?? 8102);
 const uiPort = Number(process.env.SITE_SHOTS_UI_PORT ?? 3102);
 const uiUrl = `http://localhost:${uiPort}`;
 
-const shots = {
-  dashboard: 'overview',
-  transactions: 'transactions',
-  'quick-add': 'quick-add',
-  reports: 'reports',
-  calendar: 'calendar',
-  flow: 'flow',
-  budgets: 'budgets',
-  people: 'people',
-  imports: 'imports',
-  space: 'space'
-};
+const shots = [
+  'overview',
+  'transactions',
+  'quick-add',
+  'reports',
+  'calendar',
+  'flow',
+  'budgets',
+  'people',
+  'imports',
+  'space'
+];
 
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', ...opts });
 const quiet = (cmd, args) => {
@@ -177,121 +178,14 @@ async function startUi() {
 }
 
 function words(locale) {
-  const read = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {});
-  const demo =
-    locale === 'en' ? {} : read(path.join(webservice, `database/seeders/demo/${locale}.json`));
-  const app = read(path.join(ui, `i18n/locales/${locale}.json`));
-  return { demo: (text) => demo[text] ?? text, app: (text) => app[text] ?? text };
-}
-
-function config(locale) {
-  const { demo, app } = words(locale);
-  const seed = (scenario) =>
-    `docker exec -i ${names.api} php artisan demo ${scenario} --locale=${locale}`;
-  const login = {
-    form: {
-      url: '/login?method=password',
-      username: 'input[type=email]',
-      password: '.password-input input',
-      submit: 'button[type=submit]'
-    }
-  };
-  const desktop = [{ name: 'desktop', width: 1440, height: 900, scale: 1 }];
-  const quickAdd = `12.50 ${demo('Lunch').toLowerCase()} ${demo('Trattoria Roma')} ${demo('Cash').toLowerCase()}`;
-
+  const file = path.join(webservice, `database/seeders/demo/${locale}.json`);
+  const demo = locale === 'en' ? {} : JSON.parse(fs.readFileSync(file, 'utf8'));
+  const say = (text) => demo[text] ?? text;
   return {
-    docs: { root: '.' },
-    tours: {
-      targets: { site: { url: uiUrl } },
-      accounts: {
-        active: {
-          purpose: 'a month of demo money',
-          login,
-          confirm: 'img.avatar-image',
-          fresh: true,
-          seed: { command: seed('active-month') }
-        },
-        shared: {
-          purpose: 'a demo household space',
-          login,
-          confirm: 'img.avatar-image',
-          fresh: true,
-          seed: { command: seed('shared-space') }
-        }
-      },
-      journeys: {
-        overview: {
-          account: 'active',
-          viewports: desktop,
-          steps: [
-            { goto: '/dashboard' },
-            { wait: '[data-testid="ledger-overview"]' },
-            { wait: '[data-testid="ledger-flow"]' },
-            { wait: 1500 },
-            { shot: { name: 'dashboard' } }
-          ]
-        },
-        ledger: {
-          account: 'active',
-          viewports: desktop,
-          steps: [
-            { goto: '/transactions' },
-            { wait: '[data-testid="ledger-row"]' },
-            {
-              select: {
-                selector: '[data-testid="ledger-wallet-pick"]',
-                value: demo('Main Checking')
-              }
-            },
-            { wait: 1500 },
-            { click: '[data-testid="ledger-row"] >> nth=2' },
-            { wait: 500 },
-            { shot: { name: 'transactions' } },
-            { fill: { selector: '[data-testid="ledger-add"]', value: quickAdd } },
-            { wait: '[data-testid="ledger-add-preview"]' },
-            { shot: { name: 'quick-add' } },
-            { goto: '/reports?tab=overview' },
-            { wait: '[data-testid="reports"]' },
-            { wait: 2500 },
-            { shot: { name: 'reports' } },
-            { goto: '/reports?tab=calendar' },
-            { wait: 2500 },
-            { click: '.cell:not(.cell--empty):not(.cell--zero) >> nth=-3' },
-            { wait: '[data-testid="reports-day-entries"]' },
-            { wait: 800 },
-            { shot: { name: 'calendar' } },
-            { goto: '/reports?tab=flow' },
-            { wait: 2500 },
-            { shot: { name: 'flow' } },
-            { goto: '/budgets' },
-            { wait: '[data-testid="ledger-budget-row"]' },
-            { wait: 2500 },
-            { shot: { name: 'budgets' } },
-            { goto: '/parties' },
-            { wait: '[data-testid="ledger-person-row"]' },
-            { wait: 2500 },
-            { shot: { name: 'people' } },
-            { goto: '/imports' },
-            { wait: 1500 },
-            { shot: { name: 'imports' } }
-          ]
-        },
-        space: {
-          account: 'shared',
-          viewports: desktop,
-          steps: [
-            { goto: '/workspaces' },
-            { wait: '.space-card' },
-            { click: `.space-card button:has-text("${app('Switch to this space')}")` },
-            { wait: '[data-testid="space-kpis"]' },
-            { click: '[data-testid="space-entry-row"] >> nth=0' },
-            { wait: 800 },
-            { shot: { name: 'space' } }
-          ]
-        }
-      },
-      timeoutMs: 30000
-    }
+    LOCALE: locale,
+    SITE_URL: uiUrl,
+    WALLET: say('Main Checking'),
+    QUICK_ADD: `12.50 ${say('Lunch').toLowerCase()} ${say('Trattoria Roma')} ${say('Cash').toLowerCase()}`
   };
 }
 
@@ -305,11 +199,10 @@ function publish(locale, out) {
   for (const manifestFile of fs.globSync(`${out}/**/manifest.json`)) {
     const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
     for (const shot of manifest.shots) {
-      const name = shots[shot.name];
-      if (!name || shot.viewport.name !== 'desktop') continue;
+      if (!shots.includes(shot.name) || shot.viewport.name !== 'desktop') continue;
       pairs.push([
         path.join(path.dirname(manifestFile), shot.file),
-        path.join(target, `${name}.webp`)
+        path.join(target, `${shot.name}.webp`)
       ]);
     }
   }
@@ -322,9 +215,7 @@ for src, dst in zip(args[::2], args[1::2]):
 `;
   run(process.env.PYTHON_BIN ?? 'python3', ['-I', '-c', toWebp, ...pairs.flat()]);
   console.log(`${locale}: ${pairs.length} screenshots in ${path.relative(ui, target)}`);
-  const missing = Object.values(shots).filter(
-    (n) => !pairs.some(([, dst]) => dst.endsWith(`/${n}.webp`))
-  );
+  const missing = shots.filter((n) => !pairs.some(([, dst]) => dst.endsWith(`/${n}.webp`)));
   if (missing.length) throw new Error(`${locale}: no screenshot for ${missing.join(', ')}`);
 }
 
@@ -340,23 +231,16 @@ async function main() {
     await startApi();
     stopUi = await startUi();
     for (const locale of locales) {
-      const dir = path.join(work, locale);
-      fs.rmSync(dir, { recursive: true, force: true });
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(
-        path.join(dir, 'pagebeam.config.json'),
-        JSON.stringify(config(locale), null, 2)
+      const out = path.join(work, locale);
+      fs.rmSync(out, { recursive: true, force: true });
+      run(
+        path.join(ui, 'node_modules/.bin/pagebeam'),
+        ['shoot', '--cwd', here, '--target', 'site', '--out', out],
+        {
+          env: { ...process.env, ...words(locale) }
+        }
       );
-      run(path.join(ui, 'node_modules/.bin/pagebeam'), [
-        'shoot',
-        '--cwd',
-        dir,
-        '--target',
-        'site',
-        '--out',
-        path.join(dir, 'shots')
-      ]);
-      publish(locale, path.join(dir, 'shots'));
+      publish(locale, out);
     }
   } finally {
     stopUi();

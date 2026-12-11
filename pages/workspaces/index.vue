@@ -48,6 +48,7 @@
                 workspace.slug === space?.slug ? t('Current space') : t('Switch to this space')
               "
               :disabled="workspace.slug === space?.slug"
+              data-testid="space-switch"
               @click="switchTo(workspace.slug, '/dashboard')"
             />
           </div>
