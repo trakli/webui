@@ -19,7 +19,8 @@
     "test:coverage": "vitest run --coverage",
     "check:plugins": "node scripts/check-plugin-layers.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "screenshots": "pagebeam shoot --target local"
+    "screenshots": "pagebeam shoot --target local",
+    "screenshots:site": "node scripts/site-screenshots.mjs"
   },
   "dependencies": {
     "@dicebear/collection": "^9.2.4",
