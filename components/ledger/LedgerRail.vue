@@ -43,6 +43,14 @@
 
     <span class="lg-rail-spacer" />
 
+    <component
+      :is="upgrade"
+      v-if="upgrade && !space"
+      class="lg-rail-item lg-rail-upgrade"
+      data-rail="upgrade"
+      @click="emit('navigate')"
+    />
+
     <NuxtLink
       to="/settings"
       class="lg-rail-item"
@@ -127,6 +135,8 @@ const primaryItems = computed<RailItem[]>(() => {
   return items;
 });
 
+const upgrade = computed(() => resolveComponent('cloud.rail.upgrade'));
+
 const moreItems = computed<RailItem[]>(() =>
   space.value ? personalMore.filter((item) => spaceSupports(item.to)) : personalMore
 );
@@ -185,6 +195,22 @@ const onMore = () => {
   background: var(--ledger-brand-soft);
   color: var(--ledger-brand-text);
   font-weight: 600;
+}
+
+.lg-rail-upgrade,
+.lg-rail-upgrade:hover {
+  background: var(--ledger-orange-soft);
+  color: var(--ledger-orange-text);
+  font-weight: 600;
+}
+
+.lg-rail-upgrade {
+  margin-block-end: 4px;
+}
+
+.lg-rail-upgrade :deep(svg) {
+  width: 19px;
+  height: 19px;
 }
 
 .lg-rail-icon {
