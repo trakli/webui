@@ -171,7 +171,7 @@ const handleLogout = async () => {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    text-align: left;
+    text-align: start;
     line-height: 1.2;
 
     @media (max-width: $breakpoint-sm) {
@@ -225,7 +225,7 @@ const handleLogout = async () => {
 .avatar-dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  inset-inline-end: 0;
   width: 300px;
   background: $bg-white;
   border: 1px solid $border-color;
@@ -236,7 +236,7 @@ const handleLogout = async () => {
 
   @media (max-width: $breakpoint-sm) {
     width: calc(100vw - 32px);
-    right: -8px;
+    inset-inline-end: -8px;
   }
 }
 
@@ -295,7 +295,7 @@ const handleLogout = async () => {
   cursor: pointer;
   font-size: $font-size-sm;
   color: $text-primary;
-  text-align: left;
+  text-align: start;
   transition: background-color 0.2s;
 
   &:hover {

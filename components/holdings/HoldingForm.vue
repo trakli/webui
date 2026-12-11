@@ -342,7 +342,7 @@ function submit() {
 
 .coin-option {
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 8px 10px;
   border: none;
   background: transparent;
@@ -358,7 +358,7 @@ function submit() {
 
 .coin-symbol {
   font-weight: $font-bold;
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .coin-picked {

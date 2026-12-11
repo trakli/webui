@@ -204,7 +204,7 @@ const formatLong = (iso) =>
   gap: $spacing-3;
   max-height: 82vh;
   overflow-y: auto;
-  padding-right: 4px;
+  padding-inline-end: 4px;
 
   @media (min-width: $breakpoint-lg) {
     position: sticky;

@@ -146,14 +146,14 @@ onUnmounted(() => {
   padding: $spacing-3;
   box-shadow: $shadow-sm;
   transition: $transition-base;
-  border-left: 3px solid $border-medium;
+  border-inline-start: 3px solid $border-medium;
 
   &:hover {
     box-shadow: $shadow-md;
   }
 
   &.is-default {
-    border-left-color: $primary;
+    border-inline-start-color: $primary;
     background: rgba(var(--color-success-rgb), 0.04);
   }
 }
@@ -248,7 +248,7 @@ onUnmounted(() => {
 .action-dropdown {
   position: absolute;
   top: 100%;
-  right: 0;
+  inset-inline-end: 0;
   background: $bg-white;
   border: 1px solid $border-color;
   border-radius: $radius-lg;

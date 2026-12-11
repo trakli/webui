@@ -164,7 +164,7 @@ const showPassword = ref(false);
               .password-toggle {
                 position: absolute;
                 top: 50%;
-                right: $spacing-3;
+                inset-inline-end: $spacing-3;
                 transform: translateY(-50%);
                 background: transparent;
                 border: none;
@@ -191,7 +191,7 @@ const showPassword = ref(false);
               }
 
               .form-input {
-                padding-right: $spacing-10;
+                padding-inline-end: $spacing-10;
               }
             }
           }

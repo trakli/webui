@@ -40,7 +40,7 @@ const label = computed(() => {
 
 <style scoped>
 .lt {
-  border-right: 1px solid var(--ledger-line);
+  border-inline-end: 1px solid var(--ledger-line);
   overflow: auto;
   padding: 14px 10px;
   display: flex;
@@ -150,7 +150,7 @@ const label = computed(() => {
 }
 
 :deep(.lt-num) {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: var(--ledger-mono);
   font-size: 12px;
   color: var(--ledger-ink);

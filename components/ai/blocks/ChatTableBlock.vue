@@ -103,7 +103,7 @@ table {
   th,
   td {
     padding: $spacing-1 $spacing-2;
-    text-align: left;
+    text-align: start;
     border-bottom: 1px solid $primary-muted;
   }
 

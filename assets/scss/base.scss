@@ -90,10 +90,10 @@ button {
 /* Layout */
 .container {
   width: 100%;
-  padding-right: $spacing-4;
-  padding-left: $spacing-4;
-  margin-right: auto;
-  margin-left: auto;
+  padding-inline-end: $spacing-4;
+  padding-inline-start: $spacing-4;
+  margin-inline-end: auto;
+  margin-inline-start: auto;
   max-width: 1200px;
 }
 
@@ -102,10 +102,10 @@ button {
   text-align: center;
 }
 .text-right {
-  text-align: right;
+  text-align: end;
 }
 .text-left {
-  text-align: left;
+  text-align: start;
 }
 
 .mt-1 {

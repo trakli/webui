@@ -148,7 +148,7 @@ const onMore = () => {
 .lg-rail {
   width: 72px;
   flex: none;
-  border-right: 1px solid var(--ledger-line);
+  border-inline-end: 1px solid var(--ledger-line);
   background: var(--ledger-surface);
   display: flex;
   flex-direction: column;
@@ -203,7 +203,7 @@ const onMore = () => {
 
 .lg-rail-pop {
   position: fixed;
-  margin-left: 66px;
+  margin-inline-start: 66px;
   margin-top: -44px;
   min-width: 200px;
   background: var(--ledger-surface);
@@ -236,11 +236,11 @@ const onMore = () => {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 232px;
     align-items: stretch;
     padding: 10px;
-    transform: translateX(-100%);
+    transform: translateX(calc(var(--dir-x) * -100%));
     transition: transform 0.2s ease;
   }
 

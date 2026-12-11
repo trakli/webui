@@ -278,7 +278,7 @@ const config = computed(() => onboardingConfigs[props.pageType]);
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  text-align: left;
+  text-align: start;
   gap: 8px;
 
   @media (max-width: $breakpoint-md) {
@@ -388,7 +388,7 @@ const config = computed(() => onboardingConfigs[props.pageType]);
   border-radius: 12px;
   padding: 0.875rem 1rem;
   margin: 0.25rem 0 1rem;
-  text-align: left;
+  text-align: start;
   width: 100%;
   max-width: 520px;
   backdrop-filter: blur(6px);
@@ -519,6 +519,6 @@ const config = computed(() => onboardingConfigs[props.pageType]);
   font-weight: $font-medium;
   line-height: 1.4;
   margin: 0;
-  text-align: left;
+  text-align: start;
 }
 </style>

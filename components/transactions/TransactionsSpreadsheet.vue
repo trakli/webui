@@ -398,7 +398,7 @@ onUnmounted(() => {
   .count {
     font-size: $font-size-xs;
     color: $text-muted;
-    margin-left: 6px;
+    margin-inline-start: 6px;
   }
 }
 
@@ -520,7 +520,7 @@ onUnmounted(() => {
     top: 0;
     background: $bg-slate;
     color: $text-secondary;
-    text-align: left;
+    text-align: start;
     padding: 6px 10px;
     font-weight: $font-semibold;
     font-size: 11px;
@@ -566,11 +566,11 @@ onUnmounted(() => {
 
   .col-idx {
     width: 44px;
-    text-align: right;
+    text-align: end;
     color: $text-muted;
     background: $bg-slate;
     position: sticky;
-    left: 0;
+    inset-inline-start: 0;
     z-index: 1;
   }
 
@@ -583,7 +583,7 @@ onUnmounted(() => {
   }
 
   .col-amount {
-    text-align: right;
+    text-align: end;
     font-variant-numeric: tabular-nums;
     font-weight: $font-semibold;
   }
@@ -621,7 +621,7 @@ onUnmounted(() => {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  margin-right: 6px;
+  margin-inline-end: 6px;
   vertical-align: middle;
 
   &--income {
@@ -643,7 +643,7 @@ onUnmounted(() => {
 
 .refund-tag {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 1px 6px;
   border-radius: 999px;
   font-size: 10px;

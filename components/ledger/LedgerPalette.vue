@@ -397,7 +397,7 @@ watch(
   border-radius: var(--ledger-r-sm, 4px);
   font-size: 14px;
   color: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 

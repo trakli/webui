@@ -704,7 +704,7 @@ watch(effectiveParams, load, { deep: true, immediate: true });
 }
 
 .fp-col-total {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: $font-size-lg;
   font-weight: $font-bold;
   font-variant-numeric: tabular-nums;
@@ -726,7 +726,7 @@ watch(effectiveParams, load, { deep: true, immediate: true });
   border: none;
   border-bottom: 1px solid $border-light;
   background: transparent;
-  text-align: left;
+  text-align: start;
   font: inherit;
   cursor: pointer;
   transition: background $duration-base $easing-standard;

@@ -47,7 +47,7 @@ h1 {
 }
 
 .form-group {
-  text-align: left;
+  text-align: start;
 
   label {
     display: block;
@@ -96,13 +96,13 @@ h1 {
   position: relative;
 
   input {
-    padding-right: $spacing-12;
+    padding-inline-end: $spacing-12;
   }
 
   .password-toggle {
     position: absolute;
     top: 50%;
-    right: $spacing-3;
+    inset-inline-end: $spacing-3;
     transform: translateY(-50%);
     background: none;
     border: none;

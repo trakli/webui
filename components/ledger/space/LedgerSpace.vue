@@ -469,7 +469,7 @@ onMounted(() => {
   margin: 0 0 14px;
   padding: 10px 12px;
   border: 1px solid var(--ledger-line);
-  border-left: 3px solid var(--ledger-orange);
+  border-inline-start: 3px solid var(--ledger-orange);
   border-radius: var(--ledger-r);
   background: var(--ledger-surface);
   font-size: 13px;
@@ -483,7 +483,7 @@ onMounted(() => {
 }
 
 .ls-notice a {
-  margin-left: auto;
+  margin-inline-start: auto;
   white-space: nowrap;
   color: var(--ledger-brand);
   font-weight: 600;
@@ -500,7 +500,7 @@ onMounted(() => {
 
 .ls-kpis > div {
   padding: 12px 14px;
-  border-right: 1px solid var(--ledger-line);
+  border-inline-end: 1px solid var(--ledger-line);
   font-size: 11.5px;
   color: var(--ledger-ink-3);
   display: flex;
@@ -510,7 +510,7 @@ onMounted(() => {
 }
 
 .ls-kpis > div:last-child {
-  border-right: 0;
+  border-inline-end: 0;
 }
 
 .ls-kpis small {
@@ -575,7 +575,7 @@ onMounted(() => {
 }
 
 .ls-h-link {
-  margin-left: auto;
+  margin-inline-start: auto;
   text-transform: none;
   letter-spacing: 0;
   font-size: 12.5px;
@@ -655,7 +655,7 @@ onMounted(() => {
 
 .ls-pct {
   width: 40px;
-  text-align: right;
+  text-align: end;
 }
 
 .ls-mono {
@@ -681,7 +681,7 @@ onMounted(() => {
 }
 
 .ls-table th {
-  text-align: left;
+  text-align: start;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -714,7 +714,7 @@ onMounted(() => {
 }
 
 .ls-r {
-  text-align: right !important;
+  text-align: end !important;
 }
 
 .ls-who {
@@ -744,7 +744,7 @@ onMounted(() => {
 
 .ls-chip {
   display: inline-block;
-  margin-right: 4px;
+  margin-inline-end: 4px;
   padding: 2px 7px;
   border-radius: 3px;
   font-size: 12px;
@@ -823,7 +823,7 @@ onMounted(() => {
   }
 
   .ls-kpis > div:nth-child(2) {
-    border-right: 0;
+    border-inline-end: 0;
   }
 
   .ls-kpis > div:nth-child(-n + 2) {

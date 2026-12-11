@@ -160,10 +160,10 @@
     }
 
     .search-icon {
-      left: 10px;
+      inset-inline-start: 10px;
     }
     .dropdown-icon {
-      right: 10px;
+      inset-inline-end: 10px;
     }
   }
 
@@ -239,10 +239,10 @@
     }
 
     .search-icon {
-      left: 10px;
+      inset-inline-start: 10px;
     }
     .dropdown-icon {
-      right: 10px;
+      inset-inline-end: 10px;
     }
   }
 
@@ -327,10 +327,10 @@
     }
 
     .search-icon {
-      left: 10px;
+      inset-inline-start: 10px;
     }
     .dropdown-icon {
-      right: 10px;
+      inset-inline-end: 10px;
     }
   }
 
@@ -498,7 +498,7 @@
     .remove {
       position: absolute;
       top: -6px;
-      right: -6px;
+      inset-inline-end: -6px;
       width: 22px;
       height: 22px;
       border-radius: 50%;
@@ -730,7 +730,7 @@
   .group-default-indicator {
     position: absolute;
     top: 34px;
-    right: 8px;
+    inset-inline-end: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;

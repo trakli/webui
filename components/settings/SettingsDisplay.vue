@@ -113,7 +113,7 @@ const toggleLanding = async () => {
 .toggle-circle {
   position: absolute;
   top: 2px;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 20px;
   height: 20px;
   background: $bg-white;
@@ -123,7 +123,7 @@ const toggleLanding = async () => {
 }
 
 .toggle.toggle--on .toggle-circle {
-  transform: translateX(20px);
+  transform: translateX(calc(var(--dir-x) * 20px));
 }
 
 .inline-icon {

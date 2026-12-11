@@ -47,7 +47,7 @@ onUnmounted(() => {
 .dropdown-menu {
   position: absolute;
   top: 100%;
-  right: 0;
+  inset-inline-end: 0;
   margin-top: 6px;
   background-color: $bg-white;
   border: 1px solid $border-color;
