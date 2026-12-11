@@ -8,7 +8,10 @@ const isOwner = ref(false);
 let path = '/dashboard';
 
 vi.stubGlobal('useActiveSpace', () => ({ space, isOwner }));
-vi.stubGlobal('useExtensionSlots', () => ({ resolveComponent: () => null }));
+const registered: Record<string, unknown> = {};
+vi.stubGlobal('useExtensionSlots', () => ({
+  resolveComponent: (key: string) => registered[key] ?? null
+}));
 vi.stubGlobal('useRoute', () => ({ path, query: {}, params: {} }));
 
 const NuxtLink = {
@@ -19,6 +22,7 @@ const NuxtLink = {
 const mountRail = () => mount(LedgerRail, { global: { stubs: { NuxtLink } } });
 
 afterEach(() => {
+  delete registered['cloud.rail.upgrade'];
   space.value = null;
   path = '/dashboard';
 });
@@ -56,5 +60,19 @@ describe('LedgerRail', () => {
     expect(keys).toContain('members');
     expect(keys).not.toContain('people');
     expect(keys).not.toContain('shared');
+  });
+
+  it('offers an upgrade on a personal account when a plan provider adds one', () => {
+    registered['cloud.rail.upgrade'] = { template: '<a href="/billing">Upgrade</a>' };
+    const upgrade = mountRail().find('[data-rail="upgrade"]');
+    expect(upgrade.exists()).toBe(true);
+    expect(upgrade.attributes('href')).toBe('/billing');
+  });
+
+  it('offers no upgrade without a plan provider or inside a shared space', () => {
+    expect(mountRail().find('[data-rail="upgrade"]').exists()).toBe(false);
+    registered['cloud.rail.upgrade'] = { template: '<a href="/billing">Upgrade</a>' };
+    space.value = { slug: 'home' };
+    expect(mountRail().find('[data-rail="upgrade"]').exists()).toBe(false);
   });
 });
