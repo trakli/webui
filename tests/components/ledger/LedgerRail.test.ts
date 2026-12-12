@@ -75,4 +75,21 @@ describe('LedgerRail', () => {
     space.value = { slug: 'home' };
     expect(mountRail().find('[data-rail="upgrade"]').exists()).toBe(false);
   });
+
+  it('closes the More menu on a click elsewhere or Escape', async () => {
+    const rail = mount(LedgerRail, { global: { stubs: { NuxtLink } }, attachTo: document.body });
+    const more = rail.find('[aria-expanded]');
+
+    await more.trigger('click');
+    expect(rail.find('[role="menu"]').exists()).toBe(true);
+    document.body.click();
+    await rail.vm.$nextTick();
+    expect(rail.find('[role="menu"]').exists()).toBe(false);
+
+    await more.trigger('click');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await rail.vm.$nextTick();
+    expect(rail.find('[role="menu"]').exists()).toBe(false);
+    rail.unmount();
+  });
 });

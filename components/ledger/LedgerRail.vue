@@ -14,13 +14,13 @@
       <span>{{ t(item.label) }}</span>
     </NuxtLink>
 
-    <div v-if="moreItems.length" class="lg-rail-more">
+    <div v-if="moreItems.length" ref="moreRef" class="lg-rail-more">
       <button
         type="button"
         class="lg-rail-item"
         :class="{ 'is-active': moreActive }"
         :aria-expanded="moreOpen"
-        @click="moreOpen = !moreOpen"
+        @click="toggleMore"
       >
         <Ellipsis class="lg-rail-icon" />
         <span>{{ t('More') }}</span>
@@ -65,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import {
   Bell,
   ChartNoAxesCombined,
@@ -86,6 +86,7 @@ import {
   Wallet
 } from 'lucide-vue-next';
 import { spaceSupports } from '~/utils/activeSpace';
+import { useDropdown } from '@/composables/useDropdown';
 
 interface RailItem {
   key?: string;
@@ -103,7 +104,7 @@ const route = useRoute();
 const { space, isOwner } = useActiveSpace();
 const { resolveComponent } = useExtensionSlots();
 
-const moreOpen = ref(false);
+const { isOpen: moreOpen, rootRef: moreRef, toggle: toggleMore, close: closeMore } = useDropdown();
 
 const personalPrimary: RailItem[] = [
   { key: 'overview', to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -149,7 +150,7 @@ const isActive = (item: Pick<RailItem, 'to' | 'also'>) =>
 const moreActive = computed(() => moreItems.value.some(isActive));
 
 const onMore = () => {
-  moreOpen.value = false;
+  closeMore();
   emit('navigate');
 };
 </script>
