@@ -19,6 +19,8 @@
       </div>
     </template>
 
+    <BankConnect placement="overview" />
+
     <div class="lo-kpis" :class="{ 'lo-loading': !stats && statsLoading }">
       <div>
         {{ t('In') }}
@@ -195,6 +197,7 @@ import LedgerSpendChart from './LedgerSpendChart.vue';
 import LedgerDailyChart from './LedgerDailyChart.vue';
 import LedgerFlowMini, { type FlowNode } from './LedgerFlowMini.vue';
 import LedgerInsights from './LedgerInsights.vue';
+import BankConnect from '@/components/extensions/BankConnect.vue';
 import ExtensionSlot from '@/components/extensions/ExtensionSlot.vue';
 import { useLedgerOverview } from '@/composables/useLedgerOverview';
 import { useSharedData } from '@/composables/useSharedData';

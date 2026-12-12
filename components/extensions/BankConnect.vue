@@ -7,7 +7,7 @@ import { computed } from 'vue';
 import { useActiveSpace } from '~/composables/useActiveSpace';
 import { useExtensionSlots } from '~/composables/useExtensionSlots';
 
-defineProps<{ placement: 'header' | 'panel' | 'imports' }>();
+defineProps<{ placement: 'overview' | 'header' | 'panel' | 'imports' }>();
 
 const { space } = useActiveSpace();
 const { resolveComponent } = useExtensionSlots();
