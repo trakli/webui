@@ -70,7 +70,7 @@ function createDataLoader<T>(
   apiCall: () => Promise<any>
 ) {
   return async (forceReload = false) => {
-    if (!forceReload && data.value.length > 0 && isCacheValid(lastFetched.value)) {
+    if (!forceReload && isCacheValid(lastFetched.value)) {
       return data.value;
     }
 
