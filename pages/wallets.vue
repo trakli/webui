@@ -7,6 +7,9 @@
       page-name-plural="Wallets"
       @add="handleOpenFormForCreation"
     >
+      <template #actions>
+        <BankConnect placement="header" />
+      </template>
       <template v-if="wallets.length > 0" #bottom>
         <WalletsStatsStrip
           :wallets="wallets"
@@ -111,6 +114,7 @@ import { useNotifications } from '@/composables/useNotifications';
 import { formatShortAmount } from '@/utils/currency';
 import { extractApiErrors } from '@/utils/apiErrors';
 import ContentTopCard from '@/components/TTopCard.vue';
+import BankConnect from '@/components/extensions/BankConnect.vue';
 import OnboardingEmptyState from '@/components/onboarding/OnboardingEmptyState.vue';
 import WalletForm from '@/components/WalletForm.vue';
 import WalletsStatsStrip from '@/components/wallets/WalletsStatsStrip.vue';

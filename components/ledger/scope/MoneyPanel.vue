@@ -23,6 +23,7 @@
         <span class="lt-name">{{ wallet.name }}</span>
         <span class="lt-num">{{ walletAmount(wallet.balance, wallet.currency, locale) }}</span>
       </NuxtLink>
+      <BankConnect placement="panel" />
     </section>
 
     <section v-if="spending.length">
@@ -51,6 +52,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
 import { Banknote, CreditCard, Landmark, Layers, Smartphone, Wallet } from 'lucide-vue-next';
+import BankConnect from '@/components/extensions/BankConnect.vue';
 import { useLedgerOverview } from '@/composables/useLedgerOverview';
 import { useSharedData } from '@/composables/useSharedData';
 import { money, walletAmount } from '@/utils/ledgerMoney';
