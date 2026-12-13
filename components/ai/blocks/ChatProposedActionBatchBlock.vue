@@ -168,7 +168,7 @@ async function rejectAll() {
 .pab-count {
   position: absolute;
   top: -5px;
-  right: -5px;
+  inset-inline-end: -5px;
   min-width: 17px;
   height: 17px;
   padding: 0 4px;

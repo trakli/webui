@@ -90,7 +90,7 @@ onUnmounted(() => document.removeEventListener('click', outside));
 
 .menu {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: calc(100% + 4px);
   z-index: $z-index-dropdown;
   min-width: 10rem;
@@ -110,7 +110,7 @@ onUnmounted(() => document.removeEventListener('click', outside));
     color: $text-primary;
     font: inherit;
     font-size: $font-size-sm;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
 
     &:hover {

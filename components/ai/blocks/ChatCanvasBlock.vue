@@ -85,7 +85,7 @@ const previewBlocks = computed<ChatBlock[]>(() =>
   flex-direction: column;
   gap: $spacing-3;
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: $spacing-3;
   border: 1px solid $primary-muted;
   border-radius: $radius-lg;
@@ -152,8 +152,8 @@ const previewBlocks = computed<ChatBlock[]>(() =>
 
 .canvas-fade {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   bottom: 0;
   height: 56px;
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0), $bg-white);

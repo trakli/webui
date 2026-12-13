@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest';
-import { transactionMapper } from '@/utils/transactionMapper';
+import { describe, it, expect, afterEach } from 'vitest';
+import { setTransactionLabels, transactionMapper } from '@/utils/transactionMapper';
+import ar from '@/i18n/locales/ar.json';
 import type { ApiTransaction } from '@/types/transaction';
 
 const baseApiTransaction: ApiTransaction = {
@@ -198,5 +199,21 @@ describe('transactionMapper - recurring fields', () => {
       expect(results[1].isRecurring).toBe(true);
       expect(results[1].recurrencePeriod).toBe('monthly');
     });
+  });
+});
+
+describe('transactionMapper - labels for transactions with no category', () => {
+  afterEach(() => setTransactionLabels((text) => text));
+
+  it('uses the translated label', () => {
+    const messages = ar as Record<string, string>;
+    setTransactionLabels((text) => messages[text] ?? text);
+    const result = transactionMapper.toFrontend({ ...baseApiTransaction, categories: [] });
+    expect(result.category).toBe('غير مصنف');
+  });
+
+  it('keeps the English label until a translator is set', () => {
+    const result = transactionMapper.toFrontend({ ...baseApiTransaction, categories: [] });
+    expect(result.category).toBe('Uncategorized');
   });
 });

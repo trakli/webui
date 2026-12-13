@@ -107,8 +107,8 @@ definePageMeta({
   gap: 60px;
   width: 100%;
   max-width: 1400px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline-start: auto;
+  margin-inline-end: auto;
   padding: 0 20px;
   justify-content: center;
 

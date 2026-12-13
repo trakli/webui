@@ -880,7 +880,7 @@ kbd {
   position: sticky;
   top: 0;
   background: var(--ledger-bg);
-  text-align: left;
+  text-align: start;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -927,7 +927,7 @@ kbd {
 .lx-flag {
   width: 13px;
   height: 13px;
-  margin-left: 4px;
+  margin-inline-start: 4px;
   vertical-align: -2px;
   color: var(--ledger-ink-3);
 }
@@ -942,7 +942,7 @@ kbd {
 }
 
 .lx-r {
-  text-align: right !important;
+  text-align: end !important;
 }
 
 .lx-num {
@@ -1065,7 +1065,7 @@ kbd {
   border: 0;
   border-bottom: 1px solid var(--ledger-line);
   background: none;
-  text-align: left;
+  text-align: start;
   font-size: 13px;
   color: var(--ledger-ink);
   cursor: pointer;

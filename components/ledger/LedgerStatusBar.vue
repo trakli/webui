@@ -71,7 +71,7 @@ onMounted(() => loadStats());
 }
 
 .ls-end {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
 }
@@ -82,7 +82,7 @@ onMounted(() => loadStats());
   border-radius: 2px;
   background: var(--ledger-brand-text);
   display: inline-block;
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 @media (max-width: 767px) {

@@ -361,7 +361,7 @@ onMounted(() => {
 
   &.unread {
     background: rgba(var(--color-primary-rgb), 0.05);
-    border-left: 3px solid $primary;
+    border-inline-start: 3px solid $primary;
   }
 }
 

@@ -113,14 +113,14 @@ const ratios = computed(() => [
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border-right: 1px solid $border-color;
+  border-inline-end: 1px solid $border-color;
 
   &:last-child {
-    border-right: none;
+    border-inline-end: none;
   }
 
   @media (max-width: $breakpoint-sm) {
-    border-right: none;
+    border-inline-end: none;
     border-bottom: 1px solid $border-color;
     &:last-child {
       border-bottom: none;

@@ -24,7 +24,7 @@ onMounted(async () => {
     <div class="loading-content">
       <Logo size="large" />
       <div class="spinner" />
-      <p class="loading-text">Loading Trakli...</p>
+      <p class="loading-text">{{ $t('Loading Trakli...') }}</p>
     </div>
   </div>
 </template>

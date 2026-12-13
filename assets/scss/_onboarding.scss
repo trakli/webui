@@ -633,7 +633,7 @@
   color: $text-secondary;
   line-height: 1.5;
   margin: 0;
-  padding-left: calc(20px + 0.75rem);
+  padding-inline-start: calc(20px + 0.75rem);
 }
 
 .import-options {
@@ -652,7 +652,7 @@
   border-radius: 12px;
   background: $bg-white;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   transition: all 0.2s ease;
 
   &:hover {

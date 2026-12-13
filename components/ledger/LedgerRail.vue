@@ -14,13 +14,13 @@
       <span>{{ t(item.label) }}</span>
     </NuxtLink>
 
-    <div v-if="moreItems.length" class="lg-rail-more">
+    <div v-if="moreItems.length" ref="moreRef" class="lg-rail-more">
       <button
         type="button"
         class="lg-rail-item"
         :class="{ 'is-active': moreActive }"
         :aria-expanded="moreOpen"
-        @click="moreOpen = !moreOpen"
+        @click="toggleMore"
       >
         <Ellipsis class="lg-rail-icon" />
         <span>{{ t('More') }}</span>
@@ -43,6 +43,14 @@
 
     <span class="lg-rail-spacer" />
 
+    <component
+      :is="upgrade"
+      v-if="upgrade && !space"
+      class="lg-rail-item lg-rail-upgrade"
+      data-rail="upgrade"
+      @click="emit('navigate')"
+    />
+
     <NuxtLink
       to="/settings"
       class="lg-rail-item"
@@ -57,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import {
   Bell,
   ChartNoAxesCombined,
@@ -78,6 +86,7 @@ import {
   Wallet
 } from 'lucide-vue-next';
 import { spaceSupports } from '~/utils/activeSpace';
+import { useDropdown } from '@/composables/useDropdown';
 
 interface RailItem {
   key?: string;
@@ -95,7 +104,7 @@ const route = useRoute();
 const { space, isOwner } = useActiveSpace();
 const { resolveComponent } = useExtensionSlots();
 
-const moreOpen = ref(false);
+const { isOpen: moreOpen, rootRef: moreRef, toggle: toggleMore, close: closeMore } = useDropdown();
 
 const personalPrimary: RailItem[] = [
   { key: 'overview', to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
@@ -127,6 +136,8 @@ const primaryItems = computed<RailItem[]>(() => {
   return items;
 });
 
+const upgrade = computed(() => resolveComponent('cloud.rail.upgrade'));
+
 const moreItems = computed<RailItem[]>(() =>
   space.value ? personalMore.filter((item) => spaceSupports(item.to)) : personalMore
 );
@@ -139,7 +150,7 @@ const isActive = (item: Pick<RailItem, 'to' | 'also'>) =>
 const moreActive = computed(() => moreItems.value.some(isActive));
 
 const onMore = () => {
-  moreOpen.value = false;
+  closeMore();
   emit('navigate');
 };
 </script>
@@ -148,7 +159,7 @@ const onMore = () => {
 .lg-rail {
   width: 72px;
   flex: none;
-  border-right: 1px solid var(--ledger-line);
+  border-inline-end: 1px solid var(--ledger-line);
   background: var(--ledger-surface);
   display: flex;
   flex-direction: column;
@@ -187,6 +198,22 @@ const onMore = () => {
   font-weight: 600;
 }
 
+.lg-rail-upgrade,
+.lg-rail-upgrade:hover {
+  background: var(--ledger-orange-soft);
+  color: var(--ledger-orange-text);
+  font-weight: 600;
+}
+
+.lg-rail-upgrade {
+  margin-block-end: 4px;
+}
+
+.lg-rail-upgrade :deep(svg) {
+  width: 19px;
+  height: 19px;
+}
+
 .lg-rail-icon {
   width: 19px;
   height: 19px;
@@ -203,7 +230,7 @@ const onMore = () => {
 
 .lg-rail-pop {
   position: fixed;
-  margin-left: 66px;
+  margin-inline-start: 66px;
   margin-top: -44px;
   min-width: 200px;
   background: var(--ledger-surface);
@@ -236,11 +263,11 @@ const onMore = () => {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 232px;
     align-items: stretch;
     padding: 10px;
-    transform: translateX(-100%);
+    transform: translateX(calc(var(--dir-x) * -100%));
     transition: transform 0.2s ease;
   }
 

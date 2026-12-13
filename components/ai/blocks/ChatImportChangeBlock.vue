@@ -314,7 +314,7 @@ const remember = async () => {
   background: none;
   color: var(--ledger-brand-text);
   font: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
 }
 

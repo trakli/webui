@@ -646,7 +646,7 @@ const handleUpload = () => {
   &__label-icon {
     width: 14px;
     height: 14px;
-    margin-right: 4px;
+    margin-inline-end: 4px;
     vertical-align: -2px;
     color: $primary;
   }
@@ -658,7 +658,7 @@ const handleUpload = () => {
   }
 
   &__optional {
-    margin-left: 6px;
+    margin-inline-start: 6px;
     font-weight: $font-medium;
     text-transform: none;
     letter-spacing: 0;
@@ -714,7 +714,7 @@ const handleUpload = () => {
     background: transparent;
     color: $text-secondary;
     font-size: 12px;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     transition:
       border-color $duration-fast $easing-standard,

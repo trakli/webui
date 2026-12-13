@@ -7,7 +7,7 @@
       :aria-expanded="isOpen"
       @click="toggle"
     >
-      <img :src="imageUrl" alt="User Avatar" class="avatar-image" />
+      <img :src="imageUrl" :alt="t('Profile picture')" class="avatar-image" />
       <div v-if="showSpace && user" class="space-info">
         <span class="space-user">{{ user.first_name }}</span>
         <span class="space-name">
@@ -24,7 +24,7 @@
     <Transition name="dropdown">
       <div v-if="isOpen" class="avatar-dropdown">
         <div v-if="user" class="dropdown-header">
-          <img :src="imageUrl" alt="User Avatar" class="header-avatar" />
+          <img :src="imageUrl" :alt="t('Profile picture')" class="header-avatar" />
           <div class="header-info">
             <p class="header-name">{{ user.first_name }} {{ user.last_name }}</p>
             <p class="header-email">{{ user.email }}</p>
@@ -171,7 +171,7 @@ const handleLogout = async () => {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    text-align: left;
+    text-align: start;
     line-height: 1.2;
 
     @media (max-width: $breakpoint-sm) {
@@ -225,7 +225,7 @@ const handleLogout = async () => {
 .avatar-dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  inset-inline-end: 0;
   width: 300px;
   background: $bg-white;
   border: 1px solid $border-color;
@@ -236,7 +236,7 @@ const handleLogout = async () => {
 
   @media (max-width: $breakpoint-sm) {
     width: calc(100vw - 32px);
-    right: -8px;
+    inset-inline-end: -8px;
   }
 }
 
@@ -295,7 +295,7 @@ const handleLogout = async () => {
   cursor: pointer;
   font-size: $font-size-sm;
   color: $text-primary;
-  text-align: left;
+  text-align: start;
   transition: background-color 0.2s;
 
   &:hover {

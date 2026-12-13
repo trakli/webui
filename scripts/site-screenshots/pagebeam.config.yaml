@@ -1,0 +1,110 @@
+tours:
+  targets:
+    site: { url: '${env:SITE_URL}' }
+
+  accounts:
+    active:
+      purpose: a month of demo money, written in the language being shot
+      login: &login
+        form:
+          url: /login?method=password
+          username: input[type=email]
+          password: .password-input input
+          submit: button[type=submit]
+      confirm: img.avatar-image
+      fresh: true
+      seed:
+        command:
+          [
+            docker,
+            exec,
+            -i,
+            trakli-site-shots-api,
+            php,
+            artisan,
+            demo,
+            active-month,
+            '--locale=${env:LOCALE}'
+          ]
+    shared:
+      purpose: a demo household space, written in the language being shot
+      login: *login
+      confirm: img.avatar-image
+      fresh: true
+      seed:
+        command:
+          [
+            docker,
+            exec,
+            -i,
+            trakli-site-shots-api,
+            php,
+            artisan,
+            demo,
+            shared-space,
+            '--locale=${env:LOCALE}'
+          ]
+
+  journeys:
+    overview:
+      account: active
+      viewports: &desktop [{ name: desktop, width: 1440, height: 900, scale: 1 }]
+      steps:
+        - goto: /dashboard
+        - wait: '[data-testid="ledger-overview"]'
+        - wait: '[data-testid="ledger-flow"]'
+        - wait: 1500
+        - shot: { name: overview }
+
+    ledger:
+      account: active
+      viewports: *desktop
+      steps:
+        - goto: /transactions
+        - wait: '[data-testid="ledger-row"]'
+        - select: { selector: '[data-testid="ledger-wallet-pick"]', value: '${env:WALLET}' }
+        - wait: 1500
+        - click: '[data-testid="ledger-row"] >> nth=2'
+        - wait: 500
+        - shot: { name: transactions }
+        - fill: { selector: '[data-testid="ledger-add"]', value: '${env:QUICK_ADD}' }
+        - wait: '[data-testid="ledger-add-preview"]'
+        - shot: { name: quick-add }
+        - goto: /reports?tab=overview
+        - wait: '[data-testid="reports"]'
+        - wait: 2500
+        - shot: { name: reports }
+        - goto: /reports?tab=calendar
+        - wait: 2500
+        - click: '.cell:not(.cell--empty):not(.cell--zero) >> nth=-3'
+        - wait: '[data-testid="reports-day-entries"]'
+        - wait: 800
+        - shot: { name: calendar }
+        - goto: /reports?tab=flow
+        - wait: 2500
+        - shot: { name: flow }
+        - goto: /budgets
+        - wait: '[data-testid="ledger-budget-row"]'
+        - wait: 2500
+        - shot: { name: budgets }
+        - goto: /parties
+        - wait: '[data-testid="ledger-person-row"]'
+        - wait: 2500
+        - shot: { name: people }
+        - goto: /imports
+        - wait: 1500
+        - shot: { name: imports }
+
+    space:
+      account: shared
+      viewports: *desktop
+      steps:
+        - goto: /workspaces
+        - wait: .space-card
+        - click: '[data-testid="space-switch"]:enabled'
+        - wait: '[data-testid="space-kpis"]'
+        - click: '[data-testid="space-entry-row"] >> nth=0'
+        - wait: 800
+        - shot: { name: space }
+
+  timeoutMs: 30000

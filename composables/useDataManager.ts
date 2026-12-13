@@ -2,7 +2,7 @@ import { readonly } from 'vue';
 import { extractApiErrors } from '~/utils/apiErrors';
 import { CONFIGURATION_KEYS } from '~/utils/configurationKeys';
 
-const SUPPORTED_LOCALES = ['en', 'fr', 'es', 'de', 'pt', 'it'];
+const SUPPORTED_LOCALES = ['en', 'fr', 'es', 'de', 'pt', 'it', 'ar'];
 
 export const useDataManager = () => {
   // Centralized state using useState with unique keys

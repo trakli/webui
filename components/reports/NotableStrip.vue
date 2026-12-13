@@ -135,15 +135,15 @@ const formatDate = (iso) => {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border-right: 1px solid $border-color;
+  border-inline-end: 1px solid $border-color;
 
   &:last-child {
-    border-right: none;
+    border-inline-end: none;
   }
 
   @media (max-width: $breakpoint-lg) {
     &:nth-child(2) {
-      border-right: none;
+      border-inline-end: none;
     }
     &:nth-child(1),
     &:nth-child(2) {
@@ -152,7 +152,7 @@ const formatDate = (iso) => {
   }
 
   @media (max-width: $breakpoint-sm) {
-    border-right: none;
+    border-inline-end: none;
     border-bottom: 1px solid $border-color;
     &:last-child {
       border-bottom: none;
@@ -216,7 +216,7 @@ const formatDate = (iso) => {
   font-size: $font-size-sm;
   font-weight: $font-medium;
   color: $text-muted;
-  margin-left: 4px;
+  margin-inline-start: 4px;
 }
 
 .note-meta {

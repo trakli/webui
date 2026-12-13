@@ -111,7 +111,7 @@ const icon = computed<Component>(() => integrationIcon(integration.value.icon));
 }
 
 .ext-card-badge {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: $font-size-xs;
   font-weight: $font-medium;
   color: $text-muted;

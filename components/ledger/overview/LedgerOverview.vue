@@ -19,6 +19,8 @@
       </div>
     </template>
 
+    <BankConnect placement="overview" />
+
     <div class="lo-kpis" :class="{ 'lo-loading': !stats && statsLoading }">
       <div>
         {{ t('In') }}
@@ -195,6 +197,7 @@ import LedgerSpendChart from './LedgerSpendChart.vue';
 import LedgerDailyChart from './LedgerDailyChart.vue';
 import LedgerFlowMini, { type FlowNode } from './LedgerFlowMini.vue';
 import LedgerInsights from './LedgerInsights.vue';
+import BankConnect from '@/components/extensions/BankConnect.vue';
 import ExtensionSlot from '@/components/extensions/ExtensionSlot.vue';
 import { useLedgerOverview } from '@/composables/useLedgerOverview';
 import { useSharedData } from '@/composables/useSharedData';
@@ -385,7 +388,7 @@ onMounted(() => {
 
 .lo-kpis > div {
   padding: 12px 14px;
-  border-right: 1px solid var(--ledger-line);
+  border-inline-end: 1px solid var(--ledger-line);
   font-size: 11.5px;
   color: var(--ledger-ink-3);
   display: flex;
@@ -395,7 +398,7 @@ onMounted(() => {
 }
 
 .lo-kpis > div:last-child {
-  border-right: 0;
+  border-inline-end: 0;
 }
 
 .lo-kpis small {
@@ -506,7 +509,7 @@ onMounted(() => {
 
 .lo-h .lo-legend,
 .lo-h .lo-link {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .lo-legend {
@@ -526,7 +529,7 @@ onMounted(() => {
   height: 10px;
   border-radius: 2px;
   background: var(--ledger-brand);
-  margin-right: 6px;
+  margin-inline-end: 6px;
   vertical-align: -1px;
 }
 
@@ -600,7 +603,7 @@ onMounted(() => {
 }
 
 .lo-d {
-  text-align: right;
+  text-align: end;
   font-family: var(--ledger-mono);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -759,7 +762,7 @@ onMounted(() => {
 
   .lo-kpis > div:nth-child(2n),
   .lo-kpis > div:last-child {
-    border-right: 0;
+    border-inline-end: 0;
   }
 
   .lo-kpis > div:last-child {
@@ -776,7 +779,7 @@ onMounted(() => {
   }
 
   .lo-h .lo-legend {
-    margin-left: 0;
+    margin-inline-start: 0;
     width: 100%;
   }
 }

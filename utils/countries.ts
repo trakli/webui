@@ -10,18 +10,27 @@ const COUNTRY_CODES = (
   'TZ UA UG US UY UZ VA VC VE VN VU WS YE ZA ZM ZW'
 ).split(' ');
 
-let cache: { code: string; name: string }[] | null = null;
+type Country = { code: string; name: string; label: string };
 
-export function getCountries(): { code: string; name: string }[] {
-  if (cache) return cache;
-  let display: Intl.DisplayNames | null = null;
+const cache = new Map<string, Country[]>();
+
+const regionNames = (locale: string) => {
   try {
-    display = new Intl.DisplayNames(['en'], { type: 'region' });
+    return new Intl.DisplayNames([locale], { type: 'region' });
   } catch {
-    display = null;
+    return null;
   }
-  cache = COUNTRY_CODES.map((code) => ({ code, name: display?.of(code) || code })).sort((a, b) =>
-    a.name.localeCompare(b.name)
-  );
-  return cache;
+};
+
+export function getCountries(locale = 'en'): Country[] {
+  const cached = cache.get(locale);
+  if (cached) return cached;
+  const english = regionNames('en');
+  const local = regionNames(locale);
+  const countries = COUNTRY_CODES.map((code) => {
+    const name = english?.of(code) || code;
+    return { code, name, label: local?.of(code) || name };
+  }).sort((a, b) => a.label.localeCompare(b.label, locale));
+  cache.set(locale, countries);
+  return countries;
 }

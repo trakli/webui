@@ -19,6 +19,7 @@
         "
       >
         <ImportUpload v-if="!isAnalyzing" :is-analyzing="isAnalyzing" @upload="handleUpload" />
+        <BankConnect v-if="!isAnalyzing" placement="imports" />
 
         <ImportAnalyzing
           v-if="isAnalyzing"
@@ -307,6 +308,7 @@ import { Copy, FileText, Maximize2, MessageCircle, Minimize2 } from 'lucide-vue-
 import LedgerWorkspace from '@/components/ledger/LedgerWorkspace.vue';
 import { money } from '@/utils/ledgerMoney';
 import ImportUpload from '~/components/imports/ImportUpload.vue';
+import BankConnect from '~/components/extensions/BankConnect.vue';
 import ImportAnalyzing from '~/components/imports/ImportAnalyzing.vue';
 import ImportSessionsList from '~/components/imports/ImportSessionsList.vue';
 import SuggestionReviewTable from '~/components/imports/SuggestionReviewTable.vue';
@@ -804,7 +806,7 @@ const handleDeleteSession = async (id: number) => {
 
   th,
   td {
-    text-align: left;
+    text-align: start;
     padding: 8px 12px;
     border-bottom: 1px solid $border-light;
   }
@@ -822,7 +824,7 @@ const handleDeleteSession = async (id: number) => {
   }
 
   .num {
-    text-align: right;
+    text-align: end;
   }
 }
 

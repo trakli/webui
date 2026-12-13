@@ -513,7 +513,7 @@ const send = async () => {
 .media__remove {
   position: absolute;
   top: 0.5rem;
-  right: 0.5rem;
+  inset-inline-end: 0.5rem;
   border: none;
   border-radius: $radius-md;
   padding: 0.3rem 0.6rem;

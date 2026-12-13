@@ -459,12 +459,12 @@ const currentStep = computed(() => {
     font-size: 0.875rem;
     line-height: 1.4;
     position: relative;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
 
     &::before {
       content: '•';
       position: absolute;
-      left: 0;
+      inset-inline-start: 0;
       color: $warning;
       font-weight: bold;
     }

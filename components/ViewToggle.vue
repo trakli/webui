@@ -59,7 +59,7 @@ defineEmits(['update:modelValue']);
   transition: all 0.2s ease;
 
   &:not(:last-child) {
-    border-right: 1px solid $border-light;
+    border-inline-end: 1px solid $border-light;
   }
 
   &:hover:not(.active) {

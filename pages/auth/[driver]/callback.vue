@@ -54,7 +54,7 @@ onMounted(() => {
     <div class="loading-content">
       <Logo size="large" />
       <div class="spinner" />
-      <p class="loading-text">Finalizing your login...</p>
+      <p class="loading-text">{{ $t('Finalizing your login...') }}</p>
     </div>
   </div>
 </template>
@@ -83,7 +83,7 @@ onMounted(() => {
   width: 40px;
   height: 40px;
   border: 4px solid rgba(0, 0, 0, 0.1);
-  border-left-color: #007bff;
+  border-inline-start-color: #007bff;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }

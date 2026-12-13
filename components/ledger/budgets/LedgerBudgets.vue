@@ -415,7 +415,7 @@ watch(selectedId, loadSelected, { immediate: true });
 }
 
 .lb-table th {
-  text-align: left;
+  text-align: start;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -458,7 +458,7 @@ watch(selectedId, loadSelected, { immediate: true });
 }
 
 .lb-r {
-  text-align: right !important;
+  text-align: end !important;
 }
 
 .lb-num {

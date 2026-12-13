@@ -47,12 +47,12 @@ import ThemeToggleButton from '@/components/ThemeToggleButton.vue';
 .theme-toggle-wrapper {
   position: absolute;
   top: 1.5rem;
-  right: 1.5rem;
+  inset-inline-end: 1.5rem;
   z-index: 10;
 
   @media (max-width: $breakpoint-sm) {
     top: 1rem;
-    right: 1rem;
+    inset-inline-end: 1rem;
   }
 }
 

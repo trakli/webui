@@ -199,7 +199,7 @@ onMounted(() => {
 }
 
 .lo-link {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .lo-list {

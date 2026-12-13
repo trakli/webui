@@ -1,10 +1,20 @@
-export type ScopePanelId = 'money' | 'settings' | 'imports';
+export type ScopePanelId = 'money' | 'settings' | 'imports' | 'budgets' | 'manage' | 'spaces';
 
-const PANELS: ScopePanelId[] = ['money', 'settings', 'imports'];
+const PANELS: ScopePanelId[] = ['money', 'settings', 'imports', 'budgets', 'manage', 'spaces'];
 
 const BY_PREFIX: [string, ScopePanelId | null][] = [
   ['/settings', 'settings'],
   ['/imports', 'imports'],
+  ['/budgets', 'budgets'],
+  ['/categories', 'manage'],
+  ['/groups', 'manage'],
+  ['/parties', 'manage'],
+  ['/workspaces', 'spaces'],
+  ['/people', 'spaces'],
+  ['/space-billing', 'spaces'],
+  ['/home', null],
+  ['/assistant', null],
+  ['/feedback', null],
   ['/notifications', null],
   ['/financial-position', null],
   ['/holdings', null],

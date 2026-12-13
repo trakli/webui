@@ -179,7 +179,7 @@ onUnmounted(() => {
   position: absolute;
   width: 461px;
   height: 461px;
-  left: -141px;
+  inset-inline-start: -141px;
   top: -130px;
   background: $primary-light;
   border-radius: 50%;
@@ -355,8 +355,8 @@ onUnmounted(() => {
 .wallet-dropdown {
   position: absolute;
   top: 70px;
-  left: 16px;
-  right: 16px;
+  inset-inline-start: 16px;
+  inset-inline-end: 16px;
   background: $bg-white;
   border: 1px solid $border-color;
   border-radius: $radius-lg;

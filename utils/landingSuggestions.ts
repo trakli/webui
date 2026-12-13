@@ -1,5 +1,5 @@
-// `icon` is a lucide-vue-next component name. Prompts are canonical English
-// (user-message content sent to the assistant), so they are not routed through i18n.
+// `icon` is a lucide-vue-next component name. `text` is a translation key, and the
+// translated prompt is what gets sent to the assistant.
 export interface Suggestion {
   text: string;
   icon: string;

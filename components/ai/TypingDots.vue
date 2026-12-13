@@ -1,10 +1,14 @@
 <template>
-  <div class="typing-dots" aria-label="AI is thinking">
+  <div class="typing-dots" :aria-label="t('The assistant is thinking')">
     <span />
     <span />
     <span />
   </div>
 </template>
+
+<script setup lang="ts">
+const { t } = useI18n();
+</script>
 
 <style lang="scss" scoped>
 @use '@/assets/scss/_variables.scss' as *;

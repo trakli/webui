@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0-beta.5] - 2026-12-13
+
+Codename: Ailanthus, fifth beta.
+
+### Added
+
+- Every screen translated into all supported languages, and Arabic
+- Budgets, manage and spaces panels in the sidebar
+- Plugins can add an upgrade badge to the sidebar and a connect bank action to
+  the overview and wallets
+- Site screenshots in every app language
+
+### Fixed
+
+- The overview fills sooner, and the user's data loads right after login
+- Reports no longer reload in a loop on accounts without parties
+- The sidebar more menu closes on an outside click
+- The label for transactions without a category is translated
+
 ## [2.0.0-beta.4] - 2026-12-09
 
 Codename: Ailanthus, fourth beta. The web app's version now matches the server's.

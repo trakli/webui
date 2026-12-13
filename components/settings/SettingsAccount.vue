@@ -155,7 +155,7 @@ const handleSave = () => {
 
 .dashed-button {
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 0.75rem 1rem;
   border-radius: $radius-lg;
   border: 2px dashed $primary;

@@ -205,7 +205,7 @@ defineExpose({ setDraft });
 
 .ia--sheet {
   position: fixed;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: 0;
   z-index: 60;
   width: min(440px, calc(100vw - 32px));
@@ -219,8 +219,8 @@ defineExpose({ setDraft });
 
 @media (max-width: 767px) {
   .ia--sheet {
-    right: 0;
-    left: 0;
+    inset-inline-end: 0;
+    inset-inline-start: 0;
     width: auto;
     height: 85vh;
   }
@@ -235,7 +235,7 @@ defineExpose({ setDraft });
 
 .ia-launcher {
   position: fixed;
-  right: 20px;
+  inset-inline-end: 20px;
   bottom: 44px;
   z-index: 60;
   display: grid;

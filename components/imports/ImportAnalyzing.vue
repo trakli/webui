@@ -201,14 +201,14 @@ onUnmounted(() => {
   &--outer {
     inset: 0;
     border-top-color: $primary;
-    border-right-color: rgba(var(--color-primary-rgb), 0.2);
+    border-inline-end-color: rgba(var(--color-primary-rgb), 0.2);
     animation: spin 3s linear infinite;
   }
 
   &--middle {
     inset: 14px;
     border-bottom-color: $primary-lighter;
-    border-left-color: rgba(var(--color-primary-rgb), 0.15);
+    border-inline-start-color: rgba(var(--color-primary-rgb), 0.15);
     animation: spin 2s linear infinite reverse;
   }
 
@@ -244,15 +244,15 @@ onUnmounted(() => {
 @keyframes indeterminate {
   0% {
     width: 0%;
-    margin-left: 0;
+    margin-inline-start: 0;
   }
   50% {
     width: 60%;
-    margin-left: 20%;
+    margin-inline-start: 20%;
   }
   100% {
     width: 0%;
-    margin-left: 100%;
+    margin-inline-start: 100%;
   }
 }
 </style>

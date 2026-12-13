@@ -164,7 +164,7 @@ onUnmounted(() => {
 .card-actions {
   position: absolute;
   top: $spacing-2;
-  right: $spacing-2;
+  inset-inline-end: $spacing-2;
 }
 
 .action-menu-container {
@@ -189,7 +189,7 @@ onUnmounted(() => {
 .action-dropdown {
   position: absolute;
   top: 100%;
-  right: 0;
+  inset-inline-end: 0;
   background: $bg-white;
   border: 1px solid $border-color;
   border-radius: $radius-lg;
@@ -329,7 +329,7 @@ onUnmounted(() => {
   gap: $spacing-2;
   padding: $spacing-2;
   border-radius: $radius-md;
-  text-align: left;
+  text-align: start;
 
   &.income {
     background: rgba(var(--color-success-rgb), 0.08);

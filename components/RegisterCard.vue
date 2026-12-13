@@ -168,7 +168,7 @@ const requiredFields = ['firstName', 'email', 'username', 'password'];
       color: $primary;
       font-weight: $font-semibold;
       text-decoration: none;
-      margin-left: $spacing-1;
+      margin-inline-start: $spacing-1;
       transition: $transition-base;
 
       &:hover {
@@ -190,8 +190,8 @@ const requiredFields = ['firstName', 'email', 'username', 'password'];
   @media (max-width: $breakpoint-sm) {
     padding: $spacing-6 $spacing-4;
     border-radius: 0;
-    border-left: none;
-    border-right: none;
+    border-inline-start: none;
+    border-inline-end: none;
   }
 
   .title {

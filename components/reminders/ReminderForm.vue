@@ -63,13 +63,13 @@
           <label class="form-label">{{ t('Timezone') }}</label>
           <select v-model="form.timezone" class="form-input">
             <option value="UTC">UTC</option>
-            <option value="America/New_York">Eastern Time</option>
-            <option value="America/Chicago">Central Time</option>
-            <option value="America/Denver">Mountain Time</option>
-            <option value="America/Los_Angeles">Pacific Time</option>
-            <option value="Europe/London">London</option>
-            <option value="Europe/Paris">Paris</option>
-            <option value="Asia/Tokyo">Tokyo</option>
+            <option value="America/New_York">{{ t('Eastern Time') }}</option>
+            <option value="America/Chicago">{{ t('Central Time') }}</option>
+            <option value="America/Denver">{{ t('Mountain Time') }}</option>
+            <option value="America/Los_Angeles">{{ t('Pacific Time') }}</option>
+            <option value="Europe/London">{{ t('London') }}</option>
+            <option value="Europe/Paris">{{ t('Paris') }}</option>
+            <option value="Asia/Tokyo">{{ t('Tokyo') }}</option>
           </select>
         </div>
       </div>

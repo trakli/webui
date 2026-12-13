@@ -29,12 +29,13 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/i18n'],
   i18n: {
     locales: [
-      { code: 'en', name: 'English', file: 'en.json' },
-      { code: 'fr', name: 'Français', file: 'fr.json' },
-      { code: 'es', name: 'Español', file: 'es.json' },
-      { code: 'de', name: 'Deutsch', file: 'de.json' },
-      { code: 'pt', name: 'Português', file: 'pt.json' },
-      { code: 'it', name: 'Italiano', file: 'it.json' }
+      { code: 'en', language: 'en', name: 'English', file: 'en.json' },
+      { code: 'fr', language: 'fr', name: 'Français', file: 'fr.json' },
+      { code: 'es', language: 'es', name: 'Español', file: 'es.json' },
+      { code: 'de', language: 'de', name: 'Deutsch', file: 'de.json' },
+      { code: 'pt', language: 'pt-BR', name: 'Português', file: 'pt.json' },
+      { code: 'it', language: 'it', name: 'Italiano', file: 'it.json' },
+      { code: 'ar', language: 'ar', name: 'العربية', file: 'ar.json', dir: 'rtl' }
     ],
     defaultLocale: 'en',
     vueI18n: './i18n/i18n.config.ts',

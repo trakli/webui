@@ -173,7 +173,7 @@ const buttonClasses = [
 
   // Text element
   &__icon-left {
-    margin-right: 0.5rem;
+    margin-inline-end: 0.5rem;
     display: inline-flex;
     align-items: center;
 

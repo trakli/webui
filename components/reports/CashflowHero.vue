@@ -160,12 +160,12 @@ const deltaIcon = (delta) => {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding-right: 0;
+  padding-inline-end: 0;
   position: relative;
 
   @media (min-width: $breakpoint-md) {
-    padding-right: $spacing-5;
-    border-right: 1px solid $border-color;
+    padding-inline-end: $spacing-5;
+    border-inline-end: 1px solid $border-color;
   }
 }
 
@@ -309,18 +309,18 @@ const deltaIcon = (delta) => {
   flex-direction: column;
   gap: 2px;
   padding: 0;
-  border-left: 1px solid $border-color;
-  padding-left: $spacing-3;
+  border-inline-start: 1px solid $border-color;
+  padding-inline-start: $spacing-3;
 
   &:first-child {
-    border-left: none;
-    padding-left: 0;
+    border-inline-start: none;
+    padding-inline-start: 0;
   }
 
   @media (max-width: $breakpoint-sm) {
-    border-left: none;
+    border-inline-start: none;
     border-top: 1px solid $border-color;
-    padding-left: 0;
+    padding-inline-start: 0;
     padding-top: $spacing-2;
 
     &:first-child {

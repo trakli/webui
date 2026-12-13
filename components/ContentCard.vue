@@ -101,8 +101,8 @@ const resolvedIcon = computed(() => {
 
   &.is-default {
     background: rgba(var(--color-success-rgb), 0.08);
-    border-left: 4px solid $success;
-    padding-left: calc($spacing-4 - 4px);
+    border-inline-start: 4px solid $success;
+    padding-inline-start: calc($spacing-4 - 4px);
   }
 
   &:hover {
@@ -290,8 +290,8 @@ const resolvedIcon = computed(() => {
     bottom: -4px;
     left: 50%;
     transform: translateX(-50%);
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
+    border-inline-start: 4px solid transparent;
+    border-inline-end: 4px solid transparent;
     border-top: 4px solid $text-primary;
   }
 }

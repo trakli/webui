@@ -151,7 +151,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
 .lg-brand {
   display: inline-flex;
   align-items: center;
-  padding-right: 4px;
+  padding-inline-end: 4px;
 }
 
 .lg-cmd {
@@ -169,7 +169,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
   font-size: 13px;
   color: var(--ledger-ink-3);
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   min-width: 0;
 }
 

@@ -291,7 +291,7 @@ const { showPassword, togglePassword } = usePasswordToggle();
 
 .required-asterisk {
   color: $error-color;
-  margin-left: 0.25rem;
+  margin-inline-start: 0.25rem;
 }
 
 .password-wrapper {
@@ -300,12 +300,12 @@ const { showPassword, togglePassword } = usePasswordToggle();
   align-items: center;
 
   input {
-    padding-right: 2.75rem;
+    padding-inline-end: 2.75rem;
   }
 
   .password-toggle {
     position: absolute;
-    right: 0.5rem;
+    inset-inline-end: 0.5rem;
     top: 50%;
     transform: translateY(-50%);
     color: $text-muted;
@@ -327,7 +327,7 @@ const { showPassword, togglePassword } = usePasswordToggle();
 
 .form-actions {
   margin-top: 0.5rem;
-  text-align: right;
+  text-align: end;
 }
 
 .link-button {

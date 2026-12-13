@@ -112,7 +112,7 @@ const formatDate = (value: string): string => {
   border-radius: $radius-lg;
   background: $bg-white;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   transition: $transition-base;
 
   &:hover {

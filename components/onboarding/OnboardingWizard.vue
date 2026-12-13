@@ -13,7 +13,10 @@
     </div>
 
     <div class="steps-container">
-      <div class="steps-track" :style="{ transform: `translateX(-${currentStepIndex * 100}%)` }">
+      <div
+        class="steps-track"
+        :style="{ transform: `translateX(calc(var(--dir-x) * -${currentStepIndex * 100}%))` }"
+      >
         <div v-for="(step, index) in steps" :key="index" class="step-slide">
           <div class="step-content">
             <div class="step-icon">
@@ -21,15 +24,15 @@
             </div>
 
             <div class="step-text">
-              <h3 class="step-title">{{ step.title }}</h3>
-              <p class="step-description">{{ step.description }}</p>
+              <h3 class="step-title">{{ $t(step.title) }}</h3>
+              <p class="step-description">{{ $t(step.description) }}</p>
 
               <div class="step-benefits">
-                <h4 class="benefits-title">Why this matters:</h4>
+                <h4 class="benefits-title">{{ $t('Why this matters:') }}</h4>
                 <div class="benefits-grid">
                   <div v-for="benefit in step.benefits" :key="benefit.text" class="benefit-item">
                     <CheckCircleIcon class="benefit-icon" />
-                    <span class="benefit-text">{{ benefit.text }}</span>
+                    <span class="benefit-text">{{ $t(benefit.text) }}</span>
                   </div>
                 </div>
               </div>
@@ -42,7 +45,7 @@
               class="primary-btn"
               @click="$emit('start-action', step.action)"
             >
-              {{ step.buttonText }}
+              {{ $t(step.buttonText) }}
             </button>
             <button
               v-else-if="index === steps.length - 1"
@@ -52,7 +55,7 @@
               Start Using Trakli
             </button>
             <button v-else class="primary-btn" @click="$emit('step-action', step.action)">
-              {{ step.buttonText }}
+              {{ $t(step.buttonText) }}
             </button>
           </div>
         </div>
@@ -113,7 +116,7 @@ const steps = [
   {
     title: 'Understand wallets',
     description:
-      'Wallets represent your money sources - bank accounts, cash, credit cards, or digital wallets.',
+      'Wallets represent your money sources: bank accounts, cash, credit cards, or digital wallets.',
     icon: CreditCardIcon,
     buttonText: 'Setup wallets',
     action: 'setup-wallets',

@@ -272,7 +272,7 @@ watch(
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
-      margin-right: 8px;
+      margin-inline-end: 8px;
     }
 
     input {
@@ -304,11 +304,11 @@ watch(
   }
 
   .search-icon {
-    left: 10px;
+    inset-inline-start: 10px;
   }
 
   .dropdown-icon {
-    right: 10px;
+    inset-inline-end: 10px;
     cursor: pointer;
     transition: transform 0.2s ease;
 
@@ -371,7 +371,7 @@ watch(
       color: $primary;
       font-weight: bold;
       font-size: 16px;
-      margin-left: 8px;
+      margin-inline-start: 8px;
     }
   }
 }
@@ -401,7 +401,7 @@ watch(
     justify-content: center;
     width: 14px;
     height: 14px;
-    margin-left: 2px;
+    margin-inline-start: 2px;
     background: rgba(255, 255, 255, 0.2);
     border: none;
     border-radius: 50%;

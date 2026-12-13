@@ -47,7 +47,8 @@ const languages = [
   { code: 'de', name: 'Deutsch', flagUrl: '/flags/de.svg' },
   { code: 'es', name: 'Español', flagUrl: '/flags/es.svg' },
   { code: 'pt', name: 'Português', flagUrl: '/flags/pt.svg' },
-  { code: 'it', name: 'Italiano', flagUrl: '/flags/it.svg' }
+  { code: 'it', name: 'Italiano', flagUrl: '/flags/it.svg' },
+  { code: 'ar', name: 'العربية', flagUrl: '/flags/ar.svg' }
 ];
 
 const currentLanguage = computed(() => {
@@ -79,7 +80,7 @@ const selectLanguage = (code) => {
 .language-dropdown {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  inset-inline-end: 0;
   width: 240px;
   background: $bg-white;
   border: 1px solid $border-color;
@@ -90,7 +91,7 @@ const selectLanguage = (code) => {
 
   @media (max-width: $breakpoint-sm) {
     width: calc(100vw - 32px);
-    right: -8px;
+    inset-inline-end: -8px;
   }
 }
 
@@ -137,7 +138,7 @@ const selectLanguage = (code) => {
 
   .language-name {
     flex: 1;
-    text-align: left;
+    text-align: start;
   }
 
   .check-icon {

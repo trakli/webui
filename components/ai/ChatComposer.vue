@@ -395,7 +395,7 @@ defineExpose({
   background: none;
   border-radius: $radius-md;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
   transition: $transition-base;
 
   &:hover {

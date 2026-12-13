@@ -7,6 +7,9 @@
       page-name-plural="Wallets"
       @add="handleOpenFormForCreation"
     >
+      <template #actions>
+        <BankConnect placement="header" />
+      </template>
       <template v-if="wallets.length > 0" #bottom>
         <WalletsStatsStrip
           :wallets="wallets"
@@ -111,6 +114,7 @@ import { useNotifications } from '@/composables/useNotifications';
 import { formatShortAmount } from '@/utils/currency';
 import { extractApiErrors } from '@/utils/apiErrors';
 import ContentTopCard from '@/components/TTopCard.vue';
+import BankConnect from '@/components/extensions/BankConnect.vue';
 import OnboardingEmptyState from '@/components/onboarding/OnboardingEmptyState.vue';
 import WalletForm from '@/components/WalletForm.vue';
 import WalletsStatsStrip from '@/components/wallets/WalletsStatsStrip.vue';
@@ -361,10 +365,10 @@ definePageMeta({
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-right: 1px solid $border-light;
+  border-inline-end: 1px solid $border-light;
 
   @media (max-width: $breakpoint-md) {
-    border-right: none;
+    border-inline-end: none;
     border-bottom: 1px solid $border-light;
   }
 }
@@ -386,7 +390,7 @@ definePageMeta({
 
 .list-search-icon {
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   top: 50%;
   transform: translateY(-50%);
   color: $text-muted;
@@ -447,7 +451,7 @@ definePageMeta({
   &::before {
     content: '';
     position: absolute;
-    left: 4px;
+    inset-inline-start: 4px;
     top: 50%;
     height: 0;
     width: 3px;

@@ -17,7 +17,7 @@
       </div>
     </div>
     <div class="tips-footer">
-      <img src="/bulbIcon.svg" alt="Bulb Icon" class="bulb-image" />
+      <img src="/bulbIcon.svg" alt="" class="bulb-image" />
     </div>
   </div>
 </template>

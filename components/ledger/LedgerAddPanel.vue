@@ -93,7 +93,7 @@ const transfer = (data: any) =>
 }
 
 .la-close {
-  margin-left: auto;
+  margin-inline-start: auto;
   border: 0;
   background: none;
   color: var(--ledger-brand);
@@ -244,7 +244,7 @@ const transfer = (data: any) =>
 
 .la :deep(:is(.wallet-default-indicator, .group-default-indicator)) {
   top: 27px;
-  right: 34px;
+  inset-inline-end: 34px;
   padding: 1px 5px;
   font-size: 10px;
   border-radius: 3px;

@@ -67,17 +67,17 @@ const formatDate = (iso: string): string => {
 .timeline-item {
   position: relative;
   padding: 0 0 $spacing-3 $spacing-4;
-  border-left: 2px solid $primary-muted;
+  border-inline-start: 2px solid $primary-muted;
 
   &:last-child {
-    border-left-color: transparent;
+    border-inline-start-color: transparent;
     padding-bottom: 0;
   }
 }
 
 .timeline-dot {
   position: absolute;
-  left: -5px;
+  inset-inline-start: -5px;
   top: 2px;
   width: 8px;
   height: 8px;

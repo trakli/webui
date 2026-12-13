@@ -43,7 +43,7 @@ const icon = computed(() => {
   padding: $spacing-3;
   border-radius: $radius-lg;
   border: 1px solid $primary-muted;
-  border-left-width: 3px;
+  border-inline-start-width: 3px;
   background: $bg-white;
 
   .callout-icon {
@@ -52,28 +52,28 @@ const icon = computed(() => {
   }
 
   &.is-info {
-    border-left-color: $info;
+    border-inline-start-color: $info;
     .callout-icon {
       color: $info;
     }
   }
 
   &.is-success {
-    border-left-color: $income;
+    border-inline-start-color: $income;
     .callout-icon {
       color: $income;
     }
   }
 
   &.is-warning {
-    border-left-color: $warning;
+    border-inline-start-color: $warning;
     .callout-icon {
       color: $warning;
     }
   }
 
   &.is-danger {
-    border-left-color: $error-color;
+    border-inline-start-color: $error-color;
     .callout-icon {
       color: $error-color;
     }

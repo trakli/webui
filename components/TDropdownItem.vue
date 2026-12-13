@@ -15,7 +15,7 @@
   min-height: 40px;
   padding: $spacing-2 $spacing-3;
   border-radius: 8px;
-  text-align: left;
+  text-align: start;
   background-color: transparent;
   border: none;
   cursor: pointer;

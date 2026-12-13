@@ -33,11 +33,11 @@
     &::after {
       content: '';
       position: absolute;
-      right: 0;
+      inset-inline-end: 0;
       top: 0;
       width: 76px;
       height: 76px;
-      border-top-right-radius: $radius-xl;
+      border-start-end-radius: $radius-xl;
       background: radial-gradient(
         80px 80px at 90% 20%,
         rgba(var(--color-primary-rgb), 0.08),
@@ -347,7 +347,7 @@
     .date {
       color: $text-muted;
       font-size: $font-size-sm;
-      margin-left: $spacing-3;
+      margin-inline-start: $spacing-3;
       white-space: nowrap;
       flex: 0 0 auto;
       margin-top: 2px;
@@ -396,7 +396,7 @@
 .txn-search-icon,
 .txn-filter-icon {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   top: 50%;
   transform: translateY(-50%);
   width: 16px;

@@ -276,23 +276,38 @@ const resolvedIcon = computed(
   }
 }
 
-.add-entity-button {
-  width: 162px;
+.add-entity-button,
+.action-buttons :deep(.button:not(.add-entity-button)) {
   height: 34px;
   font-size: $font-size-sm;
   font-weight: $font-semibold;
 
   @media (max-width: $breakpoint-md) {
-    width: 140px;
     height: 32px;
     font-size: $font-size-xs;
   }
 
   @media (max-width: $breakpoint-sm) {
-    width: 120px;
     height: 30px;
     font-size: $font-size-xs;
     padding: 0.25rem 0.5rem;
   }
+}
+
+.add-entity-button {
+  width: 162px;
+
+  @media (max-width: $breakpoint-md) {
+    width: 140px;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    width: 120px;
+  }
+}
+
+.action-buttons :deep(.button:not(.add-entity-button)) {
+  width: auto;
+  white-space: nowrap;
 }
 </style>

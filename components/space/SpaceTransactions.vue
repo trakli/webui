@@ -347,7 +347,7 @@ onMounted(ensure);
   th,
   td {
     padding: 6px 10px;
-    text-align: left;
+    text-align: start;
     border-bottom: 1px solid $border-light;
     vertical-align: middle;
   }
@@ -375,7 +375,7 @@ onMounted(ensure);
 }
 
 .num {
-  text-align: right !important;
+  text-align: end !important;
   white-space: nowrap;
 }
 
@@ -391,7 +391,7 @@ onMounted(ensure);
 
 .chip {
   display: inline-block;
-  margin-left: $spacing-1;
+  margin-inline-start: $spacing-1;
   padding: 0 $spacing-2;
   border-radius: $radius-md;
   background: $bg-light;

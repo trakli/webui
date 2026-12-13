@@ -306,7 +306,7 @@ async function reject() {
 
   .pa-actions,
   .pa-status {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 

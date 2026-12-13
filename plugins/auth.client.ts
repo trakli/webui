@@ -9,7 +9,8 @@ export default defineNuxtPlugin(async () => {
         await fetchUser(); // Validate token and refresh user data
 
         console.log('[Auth Plugin] Initializing user data...');
-        await initializeData(); // Load user data
+        // Not awaited: the app mounts at once and each screen fills in as its data arrives.
+        initializeData();
       } catch (error) {
         console.error('[Auth Plugin] Auth initialization failed:', error);
         // fetchUser will handle clearing invalid auth state

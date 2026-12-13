@@ -74,7 +74,7 @@ onBeforeUnmount(() => {
 }
 
 .lw-end {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -85,7 +85,7 @@ onBeforeUnmount(() => {
 }
 
 .lw-insp {
-  border-left: 1px solid var(--ledger-line);
+  border-inline-start: 1px solid var(--ledger-line);
   background: var(--ledger-surface);
   overflow: auto;
   padding: 18px;
@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
   }
 
   .lw-insp {
-    border-left: 0;
+    border-inline-start: 0;
     border-top: 1px solid var(--ledger-line);
     overflow: visible;
   }

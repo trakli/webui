@@ -454,14 +454,14 @@ const heading = computed(
   display: block;
 
   input {
-    padding-right: 2.75rem;
+    padding-inline-end: 2.75rem;
   }
 }
 
 .password-toggle {
   position: absolute;
   top: 50%;
-  right: 0.5rem;
+  inset-inline-end: 0.5rem;
   transform: translateY(-50%);
   display: grid;
   place-items: center;

@@ -36,7 +36,7 @@ defineProps({
     color: $primary;
     font-weight: $font-semibold;
     text-decoration: none;
-    margin-left: $spacing-1;
+    margin-inline-start: $spacing-1;
     transition: $transition-base;
 
     &:hover {

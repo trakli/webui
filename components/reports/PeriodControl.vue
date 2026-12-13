@@ -212,7 +212,7 @@ const applyCustom = () => {
 .custom-popover {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: $z-index-popover;
   background: $bg-white;
   border: 1px solid $border-color;

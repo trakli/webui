@@ -137,7 +137,7 @@ const { t } = useI18n();
 .auth-theme {
   position: absolute;
   top: 1rem;
-  right: 1rem;
+  inset-inline-end: 1rem;
 }
 
 @media (max-width: 899px) {
